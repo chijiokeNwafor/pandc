@@ -23,11 +23,6 @@ Open `http://localhost:3000/organizer` and choose organizer sign in. The VS Code
 
 ### Organizer login and password reset
 
-The current local organizer login is:
-
-- Email: `chijiokenwafor66@gmail.com`
-- Password: `zQei-tV8eNujVz-0cSTg`
-
 Sign in with the email in `ADMIN_EMAIL` and the password used to generate `ADMIN_PASSWORD_HASH`. Store the password in a password manager. The hash cannot be used to recover it.
 
 To reset the local password, run `npm run admin:password` and enter a new password of at least 12 characters when prompted. Copy the resulting `ADMIN_PASSWORD_HASH` line into the local environment file, replacing the existing line, and restart the development server. If both `.env` and `.env.local` exist, check `.env.local` first because it takes precedence. Changing the local file does not change the password configured on Vercel.
