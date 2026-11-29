@@ -16,6 +16,7 @@ export default function Scanner() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
   const [guests, setGuests] = useState<Guest[]>([]);
+  const [invitationOrigin, setInvitationOrigin] = useState('');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -24,6 +25,7 @@ export default function Scanner() {
         if (!response.ok) throw new Error('Could not load the guest list.');
         const data = await response.json();
         setGuests(data.guests);
+        setInvitationOrigin(data.origin);
       })
       .catch((cause: Error) => setError(cause.message));
     return () => stream.current?.getTracks().forEach((track) => track.stop());
@@ -105,7 +107,7 @@ export default function Scanner() {
       try {
         const url = new URL(code.data);
         const match = url.pathname.match(/^\/pass\/([a-f0-9]{32})\/?$/);
-        if (url.origin !== window.location.origin || !match) throw new Error();
+        if (url.origin !== invitationOrigin || !match) throw new Error();
         void checkIn(match[1]);
       } catch {
         setScanning(false);
@@ -113,7 +115,7 @@ export default function Scanner() {
       }
     }, 300);
     return () => window.clearInterval(timer);
-  }, [scanning]);
+  }, [scanning, invitationOrigin]);
 
   const matches = query.trim()
     ? guests

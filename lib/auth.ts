@@ -62,9 +62,13 @@ export function canonicalOrigin() {
 }
 export function checkMutationOrigin(request: Request) {
   const origin = request.headers.get('origin');
+  const previewOrigin =
+    process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : null;
   if (
     !origin ||
-    origin !== canonicalOrigin() ||
+    (origin !== canonicalOrigin() && origin !== previewOrigin) ||
     request.headers.get('sec-fetch-site') === 'cross-site'
   )
     throw new HttpError(403, 'Open this action from the invitation website.');
