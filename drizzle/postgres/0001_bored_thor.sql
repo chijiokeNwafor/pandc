@@ -1,0 +1,1 @@
+ALTER TABLE "guests" ADD COLUMN "mobile" text DEFAULT '' NOT NULL;

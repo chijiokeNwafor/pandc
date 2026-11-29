@@ -29,6 +29,7 @@ export async function isOrganizer(user: SessionUser | null) {
       'Organizer configuration does not match the saved account.',
     );
   if (!user || user.email.toLowerCase() !== owner.email) return false;
+  if (owner.user_id) return owner.user_id === user.userId;
   if (!owner.user_id)
     await db
       .prepare(

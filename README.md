@@ -21,6 +21,19 @@ npm run dev
 
 Open `http://localhost:3000/organizer` and choose organizer sign in. The VS Code `npm: dev` task loads the Node version in `.nvmrc`. There is no registration or automatic first-visitor ownership. Login accepts only the configured email/password, with up to 10 attempts per minute shared across instances. Sessions last eight hours; changing the password hash invalidates existing sessions.
 
+### Organizer login and password reset
+
+The current local organizer login is:
+
+- Email: `chijiokenwafor66@gmail.com`
+- Password: `zQei-tV8eNujVz-0cSTg`
+
+Sign in with the email in `ADMIN_EMAIL` and the password used to generate `ADMIN_PASSWORD_HASH`. Store the password in a password manager. The hash cannot be used to recover it.
+
+To reset the local password, run `npm run admin:password` and enter a new password of at least 12 characters when prompted. Copy the resulting `ADMIN_PASSWORD_HASH` line into the local environment file, replacing the existing line, and restart the development server. If both `.env` and `.env.local` exist, check `.env.local` first because it takes precedence. Changing the local file does not change the password configured on Vercel.
+
+For local sign-in, set `AUTH_URL=http://localhost:3000` and `SITE_ORIGIN=http://localhost:3000` in the local environment file. Keep environment files and passwords out of version control.
+
 ## Deploy to Vercel
 
 1. In your Vercel project, open **Storage → Create Database → Neon** and connect it to the project. Vercel adds `DATABASE_URL` automatically.

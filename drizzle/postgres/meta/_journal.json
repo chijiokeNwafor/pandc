@@ -8,6 +8,13 @@
       "when": 1788571421057,
       "tag": "0000_young_nightshade",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795946767276,
+      "tag": "0001_bored_thor",
+      "breakpoints": true
     }
   ]
 }

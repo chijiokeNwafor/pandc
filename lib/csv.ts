@@ -20,11 +20,11 @@ export function parseGuestCsv(csv: string): CsvPreview {
     issues: CsvIssue[] = [];
   let duplicates = 0;
   const header = parsed.data[0]?.map((v) => v.trim().toLowerCase()) ?? [];
-  if (!header.includes('name'))
+  if (!header.includes('name') && !(header.includes('first name') && header.includes('last name')))
     return {
       rows,
       issues: [
-        { row: 1, message: 'Add a name column to the first row of your CSV.' },
+        { row: 1, message: 'Add a name column or first name and last name columns to your CSV.' },
       ],
       duplicates,
       fatal: true,
@@ -72,9 +72,10 @@ export function parseGuestCsv(csv: string): CsvPreview {
     const cell = (key: string) =>
       (values[header.indexOf(key)] ?? '').trim().replace(/[\r\n\t]+/g, ' ');
     const row = {
-      name: cell('name'),
+      name: cell('name') || [cell('first name'), cell('last name')].filter(Boolean).join(' '),
       handle: cell('handle'),
       location: cell('location'),
+      mobile: cell('phone number') || cell('mobile number'),
     };
     if (!row.name) {
       issues.push({ row: rowNumber, message: 'A guest name is required.' });

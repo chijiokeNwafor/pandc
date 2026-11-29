@@ -1,4 +1,4 @@
-export type GuestInput = { name: string; handle: string; location: string };
+export type GuestInput = { name: string; handle: string; location: string; mobile: string };
 export type Guest = GuestInput & {
   token: string;
   checked_in_at: string | null;

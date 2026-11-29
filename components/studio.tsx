@@ -398,13 +398,13 @@ export default function Studio({
               Choose CSV file
             </Button>
             <span className="fine-print">
-              A name is all you need.
+              Use first name, last name and phone number columns.
               <br />
-              Optional: handle and location · Up to 1,000 guests per file
+              Up to 1,000 guests per file
             </span>
           </div>
           <a className="text-link" href="/sample-guests.csv" download>
-            <FileDown size={16} /> Download the 9-guest sample CSV
+            <FileDown size={16} /> Download the sample CSV
           </a>
           {!owner && (
             <div className="signin-note">
@@ -428,6 +428,7 @@ export default function Studio({
             <>
               <div className="guest-list-heading">
                 <h3>Invited guests</h3>
+                <a href="/organizer/scanner">Open scanner</a>
                 <span>
                   <span className="status-dot" />
                   {checked} checked in
@@ -471,6 +472,7 @@ export default function Studio({
                               </span>
                               <span>
                                 <strong>{guest.name}</strong>
+                                {guest.mobile && <small>{guest.mobile}</small>}
                                 {guest.handle && <small>{guest.handle}</small>}
                               </span>
                             </button>
@@ -733,7 +735,7 @@ export default function Studio({
                 <TableHeader>
                   <TableRow>
                     <TableHead>Name</TableHead>
-                    <TableHead>Handle</TableHead>
+                    <TableHead>Phone number</TableHead>
                     <TableHead>Location</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -741,7 +743,7 @@ export default function Studio({
                   {preview.rows.map((row, i) => (
                     <TableRow key={i}>
                       <TableCell>{row.name}</TableCell>
-                      <TableCell>{row.handle || '—'}</TableCell>
+                      <TableCell>{row.mobile || '—'}</TableCell>
                       <TableCell>{row.location || '—'}</TableCell>
                     </TableRow>
                   ))}

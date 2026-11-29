@@ -13,6 +13,7 @@ export const guests = pgTable(
     name: text('name').notNull(),
     handle: text('handle').notNull().default(''),
     location: text('location').notNull().default(''),
+    mobile: text('mobile').notNull().default(''),
     dedupeKey: text('dedupe_key').notNull(),
     createdAt: text('created_at').notNull(),
     checkedInAt: text('checked_in_at'),
