@@ -10,7 +10,8 @@ function credentialVersion() {
     .digest('hex');
 }
 export const { handlers, auth } = NextAuth({
-  session: { strategy: 'jwt', maxAge: 8 * 60 * 60 },
+  // 16 hours, so one sign-in lasts from the morning ceremony through the reception.
+  session: { strategy: 'jwt', maxAge: 16 * 60 * 60 },
   providers: [
     Credentials({
       name: 'Organizer',

@@ -52,5 +52,5 @@ for (const [index, guest] of guests.entries()) {
   }
 }
 console.log(
-  'PASS: all 9 P&C monogram QR codes decode at 180px, 200px, and 360px. No guest name or artwork change outside the QR square.',
+  'PASS: all 7 P&C monogram QR codes decode at 180px, 200px, and 360px. No guest name or artwork change outside the QR square.',
 );

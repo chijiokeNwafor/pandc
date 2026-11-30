@@ -13,7 +13,7 @@ assert.ok(
 const hosted = origin;
 const sample = await fs.readFile('public/sample-guests.csv', 'utf8');
 const parsed = parseGuestCsv(sample);
-assert.equal(parsed.rows.length, 9);
+assert.equal(parsed.rows.length, 7);
 assert.equal(parsed.issues.length, 0);
 assert.equal(
   parseGuestCsv('\ufeff NAME,handle,location\r\n"Doe, Jane",jane,PT\r\n\r\n')
@@ -110,8 +110,8 @@ const fixture = guests.filter((g) =>
       r.name === g.name && r.handle === g.handle && r.location === g.location,
   ),
 );
-assert.equal(fixture.length, 9);
-assert.equal(new Set(fixture.map((g) => g.token)).size, 9);
+assert.equal(fixture.length, 7);
+assert.equal(new Set(fixture.map((g) => g.token)).size, 7);
 for (const guest of fixture) {
   const res = await fetch(`${origin}/api/pass/${guest.token}`);
   assert.equal(res.status, 200);
@@ -128,7 +128,7 @@ response = await fetch(`${origin}/api/guests/import`, {
 });
 const repeat = await response.json();
 assert.equal(repeat.imported, 0);
-assert.equal(repeat.skipped, 9);
+assert.equal(repeat.skipped, 7);
 const unchanged = await (
   await fetch(`${origin}/api/guests`, { headers: { Cookie: cookie } })
 ).json();

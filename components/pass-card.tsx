@@ -10,9 +10,11 @@ import {
   LoaderCircle,
   ArrowUpRight,
   RefreshCw,
+  Ticket,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { PublicPass } from '@/lib/model';
+import { formatCheckInTime } from '@/lib/utils';
 type State =
   | { kind: 'loading' }
   | { kind: 'invalid' }
@@ -98,6 +100,11 @@ export default function PassCard({
         body: '{}',
         cache: 'no-store',
       });
+      if (res.status === 401) {
+        // Session expired: sign in again and come back to this pass.
+        window.location.assign(signInPath);
+        return;
+      }
       const data = (await res.json()) as {
         pass: PublicPass;
         confirmed: boolean;
@@ -128,7 +135,7 @@ export default function PassCard({
         <span>18 DECEMBER 2026 · LAGOS</span>
       </header>
       <section
-        className={`pass-card ${used ? 'pass-used' : ''}`}
+        className={`pass-card ${used ? (confirmed ? 'pass-confirmed' : 'pass-used') : 'pass-pending'}`}
         aria-live="polite"
       >
         <div className="pass-card-top">
@@ -146,11 +153,19 @@ export default function PassCard({
         )}
         {ready && (
           <div className="pass-state">
-            <div className={`pass-symbol ${used ? 'used-symbol' : ''}`}>
+            {/* Only an organizer's confirmation turns the pass green, so a
+                guest's own screen is never mistaken for an approved entry. */}
+            <div
+              className={`pass-symbol ${used ? (confirmed ? '' : 'used-symbol') : 'pending-symbol'}`}
+            >
               {used ? (
-                <CheckCheck size={44} strokeWidth={1.7} />
+                confirmed ? (
+                  <Check size={48} strokeWidth={1.7} />
+                ) : (
+                  <CheckCheck size={44} strokeWidth={1.7} />
+                )
               ) : (
-                <Check size={48} strokeWidth={1.7} />
+                <Ticket size={44} strokeWidth={1.7} />
               )}
             </div>
             <p className="pass-status">
@@ -158,25 +173,27 @@ export default function PassCard({
                 ? confirmed
                   ? 'Entry confirmed'
                   : 'Already checked in'
-                : 'Access allowed'}
+                : state.canCheckIn
+                  ? 'Not checked in yet'
+                  : 'Your invitation'}
             </p>
             <h1>{state.pass.name}</h1>
             <p>
               {used
-                ? 'This invitation has already been used for entry.'
-                : 'We look forward to celebrating with you.'}
+                ? confirmed
+                  ? 'Welcome! Their entry has been recorded.'
+                  : 'This invitation has already been used for entry.'
+                : state.canCheckIn
+                  ? 'Check this is the guest in front of you, then confirm entry below.'
+                  : 'Show this pass at the entrance. An organizer will confirm your entry. We look forward to celebrating with you.'}
             </p>
             {used && (
               <time
                 className="checkin-time"
                 dateTime={state.pass.checked_in_at!}
               >
-                {new Date(state.pass.checked_in_at!).toLocaleString('en-GB', {
-                  timeZone: 'Africa/Lagos',
-                  dateStyle: 'medium',
-                  timeStyle: 'short',
-                })}{' '}
-                · Lagos time
+                {confirmed ? 'Checked in ' : 'First checked in '}
+                {formatCheckInTime(state.pass.checked_in_at!)} · Lagos time
               </time>
             )}
             {!used && <span className="entry-pill">ONE GUEST · ONE ENTRY</span>}

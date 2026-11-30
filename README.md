@@ -19,7 +19,7 @@ npm run db:migrate
 npm run dev
 ```
 
-Open `http://localhost:3000/organizer` and choose organizer sign in. The VS Code `npm: dev` task loads the Node version in `.nvmrc`. There is no registration or automatic first-visitor ownership. Login accepts only the configured email/password, with up to 10 attempts per minute shared across instances. Sessions last eight hours; changing the password hash invalidates existing sessions.
+Open `http://localhost:3000/organizer` and choose organizer sign in. The VS Code `npm: dev` task loads the Node version in `.nvmrc`. There is no registration or automatic first-visitor ownership. Login accepts only the configured email/password, with up to 10 attempts per minute shared across instances. Sessions last 16 hours, long enough to cover the whole wedding day; if a session expires, the scanner and pass page send the organizer back to sign in. Changing the password hash invalidates existing sessions.
 
 ### Organizer login and password reset
 
