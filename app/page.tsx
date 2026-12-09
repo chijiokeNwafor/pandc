@@ -2,10 +2,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Church, MapPin } from 'lucide-react';
 import WeddingFrame from '@/components/wedding-frame';
+import WeddingCountdown from '@/components/wedding-countdown';
 export const metadata = { title: 'Princess & Chijioke | Our Wedding' };
 export default function Home() {
   return (
     <WeddingFrame active="/">
+      <aside className="invitation-notice" aria-label="Invitation information">
+        <strong>Strictly by invitation</strong>
+        <span>Each invitation admits one person. Please have yours ready on arrival.</span>
+      </aside>
       <section className="wedding-hero">
         <div className="hero-copy">
           <p className="wedding-kicker">THE WEDDING OF</p>
@@ -42,6 +47,7 @@ export default function Home() {
           />
         </div>
       </section>
+      <WeddingCountdown />
       <section className="wedding-day" id="the-day">
         <div className="day-intro">
           <p className="wedding-kicker">SAVE THE DATE</p>
@@ -95,7 +101,6 @@ export default function Home() {
             Emerald green
           </span>
         </div>
-        <p className="invitation-only">Strictly by invitation</p>
       </section>
       <section className="home-gallery-preview" aria-labelledby="preview-heading">
         <div className="home-gallery-heading">
