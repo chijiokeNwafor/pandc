@@ -543,7 +543,7 @@ export default function Studio({
               className={selected ? 'canvas-host' : 'canvas-host hidden'}
             />
             {!selected && (
-              <img className="invitation-image" src="/reception-invitation.png" alt="Princess and Chijioke's reception invitation, 18 December 2026" width={1142} height={1600} />
+              <img className="invitation-image" src="/reception-access-card.png" alt="Princess and Chijioke's reception invitation, 18 December 2026" width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
             )}
           </div>
           {imageError && (

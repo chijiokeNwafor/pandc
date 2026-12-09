@@ -58,7 +58,7 @@ export async function createInvitation(url: string, placement: Placement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Your browser could not prepare the invitation.');
   const img = new Image();
-  img.src = '/reception-invitation.png';
+  img.src = '/reception-access-card.png';
   await img.decode();
   ctx.drawImage(img, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
   drawPersonalization(ctx, url, placement);

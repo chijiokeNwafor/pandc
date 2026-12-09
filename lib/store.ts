@@ -66,7 +66,7 @@ export async function getPlacement(): Promise<Placement> {
     .prepare('SELECT x,y,size FROM placement WHERE id=1')
     .first<Placement>();
   // The former defaults belong to the previous artwork, whose QR area was smaller.
-  if (saved && saved.x === 840 && saved.y === 1308 && (saved.size === 200 || saved.size === 220)) {
+  if (saved && ((saved.x === 840 && saved.y === 1308 && (saved.size === 200 || saved.size === 220)) || (saved.x === 720 && saved.y === 1210 && saved.size === 300))) {
     return DEFAULT_PLACEMENT;
   }
   return saved ?? DEFAULT_PLACEMENT;

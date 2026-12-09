@@ -4,7 +4,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import jsQR from 'jsqr';
 import { parseGuestCsv } from '../lib/csv.ts';
 import { drawPersonalization } from '../lib/invitation.ts';
-import { DEFAULT_PLACEMENT, normalizePlacement } from '../lib/model.ts';
+import { DEFAULT_PLACEMENT, IMAGE_WIDTH, IMAGE_HEIGHT, normalizePlacement } from '../lib/model.ts';
 const origin = process.env.TEST_ORIGIN;
 assert.ok(
   origin && process.env.TEST_ADMIN_PASSWORD,
@@ -27,8 +27,8 @@ assert.equal(parseGuestCsv('name\n"broken').fatal, true);
 assert.equal(parseGuestCsv('name,name\nA,A').fatal, true);
 assert.equal(parseGuestCsv('name\n' + 'A\n'.repeat(1001)).fatal, true);
 assert.deepEqual(normalizePlacement({ x: 9999, y: 9999, size: 200 }), {
-  x: 942,
-  y: 1400,
+  x: 1248,
+  y: 886,
   size: 200,
 });
 console.log(
@@ -191,29 +191,29 @@ console.log(
   'PASS check-in: merely opening a pass does not consume it; exactly one of six simultaneous confirmations succeeds; status survives reupload',
 );
 await fs.mkdir('work/test-invitations', { recursive: true });
-const original = await loadImage('public/reception-invitation.png');
+const original = await loadImage('public/reception-access-card.png');
 for (const [i, guest] of fixture.entries()) {
-  const canvas = createCanvas(1142, 1600),
+  const canvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT),
     ctx = canvas.getContext('2d');
   ctx.drawImage(original, 0, 0);
   const url = `${hosted}/pass/${guest.token}`;
   drawPersonalization(ctx, url, DEFAULT_PLACEMENT);
-  const pixels = ctx.getImageData(0, 0, 1142, 1600);
-  const decoded = jsQR(new Uint8ClampedArray(pixels.data), 1142, 1600);
+  const pixels = ctx.getImageData(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+  const decoded = jsQR(new Uint8ClampedArray(pixels.data), IMAGE_WIDTH, IMAGE_HEIGHT);
   assert.equal(
     decoded?.data,
     url,
     `Exported QR for ${guest.name} must decode to their hosted page`,
   );
   if (i === 0) {
-    const baseline = createCanvas(1142, 1600),
+    const baseline = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT),
       bctx = baseline.getContext('2d');
     bctx.drawImage(original, 0, 0);
-    const data = bctx.getImageData(0, 0, 1142, 1600).data;
-    for (let y = 0; y < 1600; y++)
-      for (let x = 0; x < 1142; x++) {
+    const data = bctx.getImageData(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT).data;
+    for (let y = 0; y < IMAGE_HEIGHT; y++)
+      for (let x = 0; x < IMAGE_WIDTH; x++) {
         if (x >= DEFAULT_PLACEMENT.x && x < DEFAULT_PLACEMENT.x + DEFAULT_PLACEMENT.size && y >= DEFAULT_PLACEMENT.y && y < DEFAULT_PLACEMENT.y + DEFAULT_PLACEMENT.size) continue;
-        const pos = (y * 1142 + x) * 4;
+        const pos = (y * IMAGE_WIDTH + x) * 4;
         for (let c = 0; c < 4; c++)
           assert.equal(
             pixels.data[pos + c],
