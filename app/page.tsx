@@ -25,6 +25,9 @@ export default function Home() {
           <a className="wedding-button" href="#the-day">
             The wedding day
           </a>
+          <a className="calendar-link" href="/wedding-ceremony.ics" download>
+            Add ceremony to calendar
+          </a>
         </div>
         <div className="hero-art">
           <Image
@@ -91,6 +94,24 @@ export default function Home() {
           </span>
         </div>
         <p className="invitation-only">Strictly by invitation</p>
+      </section>
+      <section className="guest-faq" aria-labelledby="faq-heading">
+        <p className="wedding-kicker">GOOD TO KNOW</p>
+        <h2 id="faq-heading">A little help for the day.</h2>
+        <div className="faq-list">
+          <details>
+            <summary>What are the colours of the day?</summary>
+            <p>Mint green, blush pink and emerald green.</p>
+          </details>
+          <details>
+            <summary>Do I need an invitation?</summary>
+            <p>Yes, the celebration is strictly by invitation. Please have your invitation ready when you arrive.</p>
+          </details>
+          <details>
+            <summary>Where are the ceremony and reception?</summary>
+            <p>The ceremony is at RCCG Cornerstone, My Father’s House, and the reception is at Hillcrest Events Center. <Link href="/venue">Find addresses and directions</Link>.</p>
+          </details>
+        </div>
       </section>
       <div className="home-gallery-link">
         <p>A little glimpse of our celebration.</p>

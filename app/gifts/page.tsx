@@ -20,9 +20,8 @@ export default function Gifts() {
           </h1>
           <p className="gifts-message">
             Your presence at our wedding is the greatest gift we could ask for.
-            If you would like to celebrate with a gift, a contribution towards
-            our new life together would be warmly appreciated. Thank you for
-            your love and support as we begin this new chapter.
+            If you would like to give us something more, we would be grateful
+            for a monetary gift. Thank you for your love and generosity.
           </p>
           <p className="gifts-signature">With love, Princess & Chijioke</p>
         </div>

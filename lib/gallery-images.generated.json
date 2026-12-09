@@ -14,5 +14,29 @@
     "height": 1414,
     "title": "Introduction native outfit",
     "alt": "Introduction native outfit"
+  },
+  {
+    "id": "gallery/04-princess-and-chijioke.jpg",
+    "src": "/gallery/04-princess-and-chijioke.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Princess and chijioke",
+    "alt": "Princess and chijioke"
+  },
+  {
+    "id": "gallery/05-a-moment-together.jpg",
+    "src": "/gallery/05-a-moment-together.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "A moment together",
+    "alt": "A moment together"
+  },
+  {
+    "id": "gallery/06-our-celebration.jpg",
+    "src": "/gallery/06-our-celebration.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Our celebration",
+    "alt": "Our celebration"
   }
 ]
