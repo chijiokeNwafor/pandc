@@ -46,6 +46,9 @@ export default function Home() {
             <em>A new beginning.</em>
           </h2>
           <p>Join our families for the ceremony and reception.</p>
+          <Link className="venue-details-link" href="/venue">
+            View venue details and directions <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
         <div className="day-events">
           <article className="event-detail">
@@ -65,18 +68,11 @@ export default function Home() {
             </div>
             <div>
               <p className="wedding-kicker">THE RECEPTION</p>
-              <h3>Hillcrest Event</h3>
-              <p>
-                46 Ago Palace Way, Okota,
-                <br />
-                Isolo, Lagos, Nigeria
-              </p>
+              <h3>Hillcrest Events Center</h3>
+              <p>Okota, Lagos</p>
             </div>
           </article>
         </div>
-        <Link className="venue-details-link" href="/venue">
-          View venue details and directions
-        </Link>
       </section>
       <section className="wedding-colours">
         <p className="wedding-kicker">COLOURS OF THE DAY</p>

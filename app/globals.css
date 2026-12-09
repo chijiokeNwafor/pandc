@@ -1283,7 +1283,7 @@ h1 em {
 .gallery-feature h2 em {
   color: #728975;
 }
-.day-intro > p:last-child {
+.day-intro > p:not(.wedding-kicker) {
   font-size: 16px;
   color: #718375;
   line-height: 1.7;
@@ -1328,25 +1328,26 @@ h1 em {
 }
 .wedding-colours {
   text-align: center;
-  padding: 44px 24px 30px;
+  padding: 64px 24px 48px;
 }
 .wedding-colours > div {
   display: flex;
   justify-content: center;
-  gap: 34px;
+  gap: clamp(32px, 7vw, 88px);
   flex-wrap: wrap;
-  margin: 20px 0;
+  margin: 30px 0;
 }
 .wedding-colours > div > span {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: #6d7e70;
+  gap: 12px;
+  font-size: 16px;
+  color: #435e50;
 }
 .wedding-colours i {
-  width: 20px;
-  height: 20px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   display: block;
   border: 1px solid #203f4210;
@@ -1724,7 +1725,7 @@ h1 em {
   .day-intro h2 {
     font-size: 37px;
   }
-  .day-intro > p:last-child {
+  .day-intro > p:not(.wedding-kicker) {
     max-width: 100%;
   }
   .day-events {
@@ -1734,10 +1735,10 @@ h1 em {
     padding-top: 24px;
   }
   .wedding-colours {
-    padding: 34px 20px 24px;
+    padding: 48px 20px 36px;
   }
   .wedding-colours > div {
-    gap: 14px 22px;
+    gap: 24px 30px;
   }
   .wedding-colours > div > span {
     font-size: 14px;
@@ -2200,7 +2201,7 @@ h1 em {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.venue-details-link { grid-column: 1 / -1; margin-top: 0; }
+.venue-details-link { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 700px) {
   .gift-account-grid, .venue-list { grid-template-columns: 1fr; }
   .gift-accounts { margin-top: 48px; }
@@ -2208,7 +2209,6 @@ h1 em {
   .venue-intro { margin-bottom: 35px; }
   .venue-entry { padding: 32px 6px; }
   .venue-entry + .venue-entry { border-left: 0; border-top: 1px solid #cfdfd3; }
-  .venue-details-link { margin-top: 0; }
 }
 @media (max-width: 500px) {
   .wedding-nav {
