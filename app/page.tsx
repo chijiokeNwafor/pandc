@@ -8,8 +8,8 @@ export default function Home() {
   return (
     <WeddingFrame active="/">
       <aside className="invitation-notice" aria-label="Invitation information">
-        <strong>Strictly by invitation</strong>
-        <span>Each invitation admits one person. Please have yours ready on arrival.</span>
+        <strong>A little note for our guests</strong>
+        <span>Our celebration is strictly by invitation. Each invitation admits one guest, so please have yours ready when you arrive.</span>
       </aside>
       <section className="wedding-hero">
         <div className="hero-copy">
