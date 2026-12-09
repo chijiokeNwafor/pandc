@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Church, MapPin } from 'lucide-react';
+import { ArrowUpRight, Church, MapPin } from 'lucide-react';
 import WeddingFrame from '@/components/wedding-frame';
 export const metadata = { title: 'Princess & Chijioke | Our Wedding' };
 export default function Home() {
@@ -8,16 +8,14 @@ export default function Home() {
     <WeddingFrame active="/">
       <section className="wedding-hero">
         <div className="hero-copy">
-          <p className="wedding-kicker">TOGETHER WITH OUR FAMILIES</p>
+          <p className="wedding-kicker">THE WEDDING OF</p>
           <h1>
             Princess
             <br />
             <span className="hero-ampersand">&</span> Chijioke
           </h1>
           <p className="hero-invite">
-            We’re getting married.
-            <br />
-            And we’d love to celebrate with you.
+            Together with our families, we invite you to celebrate with us.
           </p>
           <div className="hero-date">
             <span>FRIDAY</span>
@@ -25,22 +23,18 @@ export default function Home() {
             <span>LAGOS, NIGERIA</span>
           </div>
           <a className="wedding-button" href="#the-day">
-            The wedding day <ArrowDown size={16} />
+            The wedding day
           </a>
         </div>
         <div className="hero-art">
-          <span className="art-corner-label">THE INVITATION</span>
           <Image
-            src="/invitation.png"
-            width={1142}
-            height={1600}
-            alt="Princess and Chijioke’s wedding invitation"
-            unoptimized
+            src="/wedding-portrait.jpg"
+            width={1600}
+            height={2000}
+            alt="Princess and Chijioke standing together"
+            sizes="(max-width: 700px) 90vw, 45vw"
             priority
           />
-          <span className="art-caption">
-            A day for love. A lifetime together.
-          </span>
         </div>
       </section>
       <section className="wedding-day" id="the-day">
@@ -77,9 +71,13 @@ export default function Home() {
                 <br />
                 Isolo, Lagos, Nigeria
               </p>
+              <p>Hall accessible from 2:00 PM</p>
             </div>
           </article>
         </div>
+        <Link className="venue-details-link" href="/venue">
+          View venue details and directions
+        </Link>
       </section>
       <section className="wedding-colours">
         <p className="wedding-kicker">COLOURS OF THE DAY</p>

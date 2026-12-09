@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/venue', label: 'Venue' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/gifts', label: 'Gifts' },
 ];
@@ -9,7 +10,7 @@ export default function WeddingFrame({
   active,
   children,
 }: {
-  active: '/' | '/gallery' | '/gifts';
+  active: '/' | '/venue' | '/gallery' | '/gifts';
   children: React.ReactNode;
 }) {
   return (

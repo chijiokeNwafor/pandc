@@ -2001,3 +2001,218 @@ h1 em {
 }
 .scanner-guest { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #dce6df; }
 .scanner-guest button { padding: 8px 12px; border: 1px solid #aabdb3; border-radius: 6px; }
+
+/* Home page portrait */
+.wedding-hero {
+  max-width: 1440px;
+  min-height: min(760px, calc(100svh - 100px));
+  padding: 44px 5.2% 64px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 110px);
+}
+.hero-copy {
+  padding-left: clamp(0px, 3vw, 42px);
+}
+.hero-copy h1 {
+  font-size: clamp(58px, 6.2vw, 92px);
+  line-height: 1.02;
+  margin: 26px 0;
+}
+.hero-invite {
+  max-width: 330px;
+}
+.hero-art {
+  position: relative;
+  background: #e7ebe5;
+  padding: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+.hero-art img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  .wedding-hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 5% 48px;
+    gap: 30px;
+  }
+  .hero-copy {
+    padding: 0;
+    order: 1;
+  }
+  .hero-copy h1 {
+    font-size: clamp(52px, 12vw, 68px);
+  }
+  .hero-invite {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-art {
+    order: 0;
+    max-width: 100%;
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+/* Gift and venue details */
+.gifts-message {
+  max-width: 660px;
+  margin: 0 auto;
+  color: #526b5d;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.gifts-signature {
+  margin-top: 20px;
+  color: #8b6871;
+  font: italic 20px Georgia, serif;
+}
+.gift-accounts {
+  max-width: 1220px;
+  margin: 70px auto 0;
+}
+.gift-accounts > h2 {
+  margin-bottom: 25px;
+  text-align: center;
+  font: 32px Georgia, serif;
+}
+.gift-account-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.gift-account {
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid #d9e4dc;
+  background: #fff;
+}
+.gift-account h3 {
+  margin: 12px 0 26px;
+  font: 26px Georgia, serif;
+}
+.gift-account dl > div + div {
+  margin-top: 20px;
+}
+.gift-account dt {
+  margin-bottom: 5px;
+  color: #63786a;
+  font-size: 14px;
+}
+.gift-account dd {
+  margin: 0;
+  color: #193f3f;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.account-copy {
+  padding: 4px 9px;
+  border: 1px solid #b7c9bd;
+  border-radius: 4px;
+  color: #193f3f;
+  font-size: 14px;
+}
+.account-copy-status {
+  display: block;
+  color: #526b5d;
+  font-size: 14px;
+}
+.venue-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 5% 100px;
+}
+.venue-intro {
+  max-width: 690px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+.venue-intro h1 {
+  margin: 16px 0 22px;
+  font: clamp(48px, 6vw, 72px)/1.1 Georgia, serif;
+  letter-spacing: -0.03em;
+}
+.venue-intro h1 em {
+  color: #8c9b83;
+}
+.venue-intro > p:last-child {
+  color: #526b5d;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.venue-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #cfdfd3;
+  border-bottom: 1px solid #cfdfd3;
+}
+.venue-entry {
+  padding: 45px clamp(24px, 5vw, 70px);
+}
+.venue-entry + .venue-entry {
+  border-left: 1px solid #cfdfd3;
+}
+.venue-entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #61806b;
+}
+.venue-entry h2 {
+  margin: 22px 0 12px;
+  font: 32px/1.2 Georgia, serif;
+}
+.venue-entry > p {
+  margin-top: 10px;
+  color: #526b5d;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.venue-entry .venue-name-detail { font-style: italic; }
+.venue-entry .venue-time { margin-top: 22px; color: #193f3f; font-weight: 600; }
+.venue-map-link, .venue-details-link {
+  display: inline-block;
+  margin-top: 26px;
+  color: #193f3f;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.venue-details-link { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 700px) {
+  .gift-account-grid, .venue-list { grid-template-columns: 1fr; }
+  .gift-accounts { margin-top: 48px; }
+  .venue-page { padding: 50px 6% 70px; }
+  .venue-intro { margin-bottom: 35px; }
+  .venue-entry { padding: 32px 6px; }
+  .venue-entry + .venue-entry { border-left: 0; border-top: 1px solid #cfdfd3; }
+  .venue-details-link { margin-top: 0; }
+}
+@media (max-width: 500px) {
+  .wedding-nav {
+    grid-template-columns: 1fr auto;
+    padding-top: 12px;
+    gap: 4px 12px;
+  }
+  .wedding-nav nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .organizer-link { grid-column: 2; grid-row: 1; }
+}
