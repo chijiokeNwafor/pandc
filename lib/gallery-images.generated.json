@@ -1,11 +1,19 @@
 [
   {
-    "id": "gallery/02-our-honeymoon.jpeg",
-    "src": "/gallery/02-our-honeymoon.jpeg",
-    "width": 2624,
-    "height": 3936,
-    "title": "Our honeymoon",
-    "alt": "Our honeymoon"
+    "id": "gallery/01-together.jpg",
+    "src": "/gallery/01-together.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Together",
+    "alt": "Together"
+  },
+  {
+    "id": "gallery/02-portrait-together.jpg",
+    "src": "/gallery/02-portrait-together.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Portrait together",
+    "alt": "Portrait together"
   },
   {
     "id": "gallery/03-introduction-native-outfit.jpeg",

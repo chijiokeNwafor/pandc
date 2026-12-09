@@ -90,7 +90,7 @@ export default function WeddingGallery({ images }: { images: GalleryImage[] }) {
         >
           {selected && (
             <>
-              <DialogHeader>
+              <DialogHeader className="sr-only">
                 <DialogTitle>{selected.title}</DialogTitle>
                 <DialogDescription>
                   {selected.description ||
