@@ -8,7 +8,7 @@ export type PublicPass = { name: string; checked_in_at: string | null };
 export type Placement = { x: number; y: number; size: number };
 export const IMAGE_WIDTH = 1142;
 export const IMAGE_HEIGHT = 1600;
-export const DEFAULT_PLACEMENT: Placement = { x: 840, y: 1308, size: 220 };
+export const DEFAULT_PLACEMENT: Placement = { x: 720, y: 1210, size: 300 };
 export const MAX_CSV_BYTES = 1024 * 1024;
 export const MAX_GUESTS_PER_IMPORT = 1000;
 export function validToken(token: string) {

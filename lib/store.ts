@@ -62,11 +62,14 @@ export async function checkIn(token: string) {
   return existing ? { pass: existing, confirmed: false } : null;
 }
 export async function getPlacement(): Promise<Placement> {
-  return (
-    (await getDb()
-      .prepare('SELECT x,y,size FROM placement WHERE id=1')
-      .first<Placement>()) ?? DEFAULT_PLACEMENT
-  );
+  const saved = await getDb()
+    .prepare('SELECT x,y,size FROM placement WHERE id=1')
+    .first<Placement>();
+  // The former defaults belong to the previous artwork, whose QR area was smaller.
+  if (saved && saved.x === 840 && saved.y === 1308 && (saved.size === 200 || saved.size === 220)) {
+    return DEFAULT_PLACEMENT;
+  }
+  return saved ?? DEFAULT_PLACEMENT;
 }
 export async function savePlacement(p: Placement) {
   await getDb()
