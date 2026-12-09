@@ -1918,21 +1918,6 @@ h1 em {
 .gallery-tile-media .gallery-enlarge {
   margin-top: 14px;
 }
-.gallery-tile figcaption {
-  padding: 20px 22px;
-}
-.gallery-tile h2 {
-  font:
-    24px/1.3 Georgia,
-    serif;
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-.gallery-tile figcaption p {
-  font-size: 16px;
-  color: #738673;
-  line-height: 1.7;
-}
 .gallery-browse {
   display: flex;
   align-items: center;
@@ -1984,9 +1969,6 @@ h1 em {
   }
   .gallery-tile-media {
     padding: 18px !important;
-  }
-  .gallery-tile figcaption {
-    padding: 20px;
   }
   .gallery-browse {
     gap: 10px;

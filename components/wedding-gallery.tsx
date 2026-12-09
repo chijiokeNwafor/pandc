@@ -56,10 +56,6 @@ export default function WeddingGallery({ images }: { images: GalleryImage[] }) {
                   <Maximize2 size={16} /> View image
                 </span>
               </Button>
-              <figcaption>
-                <h2>{image.title}</h2>
-                {image.description && <p>{image.description}</p>}
-              </figcaption>
             </figure>
           ))}
         </div>

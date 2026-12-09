@@ -105,7 +105,7 @@ export default function Home() {
           </details>
           <details>
             <summary>Do I need an invitation?</summary>
-            <p>Yes, the celebration is strictly by invitation. Please have your invitation ready when you arrive.</p>
+            <p>Yes, the celebration is strictly by invitation. Each invitation admits one person, so please have yours ready when you arrive.</p>
           </details>
           <details>
             <summary>Where are the ceremony and reception?</summary>
