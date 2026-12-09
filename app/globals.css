@@ -1397,6 +1397,8 @@ h1 em {
 .faq-list details p { color: #526b5d; line-height: 1.7; padding: 0 0 20px; }
 .faq-list .faq-contacts { padding-bottom: 20px; }
 .faq-list .faq-contacts p { padding-bottom: 8px; }
+.faq-list .faq-contacts p + p { padding-top: 12px; }
+.faq-list .faq-contacts strong { color: #193f3f; }
 .faq-list a { color: #193f3f; text-decoration: underline; text-underline-offset: 3px; }
 .home-gallery-link {
   max-width: 1180px;
@@ -1911,11 +1913,17 @@ h1 em {
 .gallery-tile-media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
   object-position: center;
   display: block;
   box-shadow: 0 5px 18px #173a3514;
+}
+@media (max-width: 650px) {
+  .gallery-dialog { padding: 48px 14px 16px !important; }
+  .gallery-dialog [data-slot='dialog-close'] { min-width: 44px; min-height: 44px; }
+  .gallery-lightbox-image { padding: 6px; }
+  .gallery-lightbox-image img { max-height: 65dvh; }
 }
 .gallery-tile-media .gallery-enlarge {
   margin-top: 14px;

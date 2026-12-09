@@ -5,8 +5,10 @@ BEGIN:VEVENT
 UID:ceremony-20261218@princesscj.com
 DTSTAMP:20261209T120000Z
 DTSTART:20261218T090000Z
+DTEND:20261218T110000Z
 SUMMARY:Princess and Chijioke wedding ceremony
 LOCATION:RCCG Cornerstone My Fathers House\, 126 Okota Road\, Lagos\, Nigeria
-DESCRIPTION:Ceremony begins at 10 AM Lagos time. Details: https://www.princesscj.com/venue
+DESCRIPTION:Ceremony: 10 AM to 12 PM Lagos time.\nDetails:
+  https://www.princesscj.com/venue
 END:VEVENT
 END:VCALENDAR

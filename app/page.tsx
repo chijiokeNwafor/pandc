@@ -23,7 +23,7 @@ export default function Home() {
             <span>LAGOS, NIGERIA</span>
           </div>
           <a className="wedding-button" href="#the-day">
-            The wedding day
+            Explore the wedding day ↓
           </a>
           <a className="calendar-link" href="/wedding-ceremony.ics" download>
             Add ceremony to calendar
@@ -114,9 +114,8 @@ export default function Home() {
           <details>
             <summary>Who can I contact if I have questions?</summary>
             <div className="faq-contacts">
-              <p>For invitation issues: Leonard · <a href="tel:+2347036611043">+234 703 661 1043</a></p>
-              <p>For general questions: Ozioma · <a href="tel:+2348141746910">+234 814 174 6910</a></p>
-              <p>For general questions: Amanda · <a href="tel:+2348066062532">+234 806 606 2532</a></p>
+              <p><strong>Invitation issues</strong><br />Leonard · <a href="tel:+2347036611043">+234 703 661 1043</a></p>
+              <p><strong>General questions</strong><br />Ozioma · <a href="tel:+2348141746910">+234 814 174 6910</a><br />Amanda · <a href="tel:+2348066062532">+234 806 606 2532</a></p>
             </div>
           </details>
         </div>

@@ -10,7 +10,7 @@ export const metadata = {
 const ceremonyMap =
   'https://www.google.com/maps?kgmid=/g/1tf916pk&daddr=126+Okota+Rd,+Ilasamaja,+Lagos+100264,+Lagos';
 const receptionMap =
-  'https://www.google.com/maps/dir/6.522676,3.310226/Hillcrest+Events+Center,+46+Ago+Palace+Way,+Ilasamaja,+Lagos+102214,+Lagos/@6.5203873,3.3077376,2451m/data=!3m2!1e3!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x103b8eec20a7fcef:0xa4600dc9970da2a9!2m2!1d3.3139438!2d6.5108384?entry=ttu';
+  'https://www.google.com/maps/dir/?api=1&destination=6.5108384%2C3.3139438';
 const ceremonyEmbed =
   'https://maps.google.com/maps?q=RCCG%20Cornerstone%20Parish%20My%20Father%27s%20House%20126%20Okota%20Road%20Lagos&output=embed';
 const receptionEmbed =
