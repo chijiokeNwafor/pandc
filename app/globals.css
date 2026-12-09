@@ -2230,9 +2230,10 @@ h1 em {
 .venue-details-link { display: inline-flex; align-items: center; gap: 6px; }
 .invitation-notice {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 8px;
   padding: 14px 24px;
   background: #193f3f;
   color: #fff;
@@ -2241,6 +2242,17 @@ h1 em {
   line-height: 1.5;
 }
 .invitation-notice strong { color: #f3cbd1; letter-spacing: .04em; }
+.invitation-notice-message { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.invitation-ticker { max-width: 360px; width: 100%; overflow: hidden; color: #c3ddcb; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.invitation-ticker-track { display: flex; width: max-content; animation: invitation-ticker 24s linear infinite; }
+.invitation-ticker-track span { flex: none; padding-right: 24px; white-space: nowrap; }
+@keyframes invitation-ticker { to { transform: translateX(-50%); } }
+@media (max-width: 700px), (prefers-reduced-motion: reduce) {
+  .invitation-notice-message { flex-direction: column; gap: 2px; }
+  .invitation-ticker-track { width: auto; justify-content: center; animation: none; }
+  .invitation-ticker-track span { padding-right: 0; white-space: normal; }
+  .invitation-ticker-track span + span { display: none; }
+}
 .wedding-countdown {
   display: flex;
   align-items: center;

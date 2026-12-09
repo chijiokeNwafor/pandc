@@ -8,8 +8,16 @@ export default function Home() {
   return (
     <WeddingFrame active="/">
       <aside className="invitation-notice" aria-label="Invitation information">
-        <strong>A little note for our guests</strong>
-        <span>Our celebration is strictly by invitation. Each invitation admits one guest, so please have yours ready when you arrive.</span>
+        <div className="invitation-notice-message">
+          <strong>A little note for our guests</strong>
+          <span>Our celebration is strictly by invitation. Each invitation admits one guest, so please have yours ready when you arrive.</span>
+        </div>
+        <div className="invitation-ticker" aria-hidden="true">
+          <div className="invitation-ticker-track">
+            <span>With love · Princess &amp; Chijioke · 18 December 2026 ·</span>
+            <span>With love · Princess &amp; Chijioke · 18 December 2026 ·</span>
+          </div>
+        </div>
       </aside>
       <section className="wedding-hero">
         <div className="hero-copy">
