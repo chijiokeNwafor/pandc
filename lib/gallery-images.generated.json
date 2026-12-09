@@ -1,11 +1,11 @@
 [
   {
-    "id": "gallery/01-together.jpg",
-    "src": "/gallery/01-together.jpg",
+    "id": "gallery/01-our-portrait.jpg",
+    "src": "/gallery/01-our-portrait.jpg",
     "width": 1280,
     "height": 1600,
-    "title": "Together",
-    "alt": "Together"
+    "title": "Our portrait",
+    "alt": "Our portrait"
   },
   {
     "id": "gallery/02-portrait-together.jpg",
