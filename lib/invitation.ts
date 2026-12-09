@@ -61,6 +61,10 @@ export async function createInvitation(url: string, placement: Placement) {
   img.src = '/invitation.png';
   await img.decode();
   ctx.drawImage(img, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+  const wording = new Image();
+  wording.src = '/reception-wording.svg';
+  await wording.decode();
+  ctx.drawImage(wording, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
   drawPersonalization(ctx, url, placement);
   return canvas;
 }

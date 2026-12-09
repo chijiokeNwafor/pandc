@@ -192,10 +192,12 @@ console.log(
 );
 await fs.mkdir('work/test-invitations', { recursive: true });
 const original = await loadImage('public/invitation.png');
+const receptionWording = await loadImage('public/reception-wording.svg');
 for (const [i, guest] of fixture.entries()) {
   const canvas = createCanvas(1142, 1600),
     ctx = canvas.getContext('2d');
   ctx.drawImage(original, 0, 0);
+  ctx.drawImage(receptionWording, 0, 0);
   const url = `${hosted}/pass/${guest.token}`;
   drawPersonalization(ctx, url, DEFAULT_PLACEMENT);
   const pixels = ctx.getImageData(0, 0, 1142, 1600);
@@ -209,6 +211,7 @@ for (const [i, guest] of fixture.entries()) {
     const baseline = createCanvas(1142, 1600),
       bctx = baseline.getContext('2d');
     bctx.drawImage(original, 0, 0);
+    bctx.drawImage(receptionWording, 0, 0);
     const data = bctx.getImageData(0, 0, 1142, 1600).data;
     for (let y = 0; y < 1600; y++)
       for (let x = 0; x < 1142; x++) {

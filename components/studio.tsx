@@ -534,7 +534,7 @@ export default function Studio({
             <span className="step-number">02</span>
             <h2>The invitation</h2>
             <span className="small-label">
-              {selected ? 'PERSONALIZED' : 'YOUR ORIGINAL DESIGN'}
+              {selected ? 'PERSONALIZED' : 'RECEPTION INVITATION'}
             </span>
           </div>
           <div className="invitation-stage">
@@ -543,13 +543,10 @@ export default function Studio({
               className={selected ? 'canvas-host' : 'canvas-host hidden'}
             />
             {!selected && (
-              <img
-                className="invitation-image"
-                src="/invitation.png"
-                alt="Princess and Chijioke's original wedding invitation, 18 December 2026"
-                width={1142}
-                height={1600}
-              />
+              <div className="invitation-preview-art">
+                <img className="invitation-image" src="/invitation.png" alt="Princess and Chijioke's reception invitation, 18 December 2026" width={1142} height={1600} />
+                <img className="invitation-wording" src="/reception-wording.svg" alt="" aria-hidden="true" width={1142} height={1600} />
+              </div>
             )}
           </div>
           {imageError && (
