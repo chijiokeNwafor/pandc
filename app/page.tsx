@@ -97,6 +97,21 @@ export default function Home() {
         </div>
         <p className="invitation-only">Strictly by invitation</p>
       </section>
+      <section className="home-gallery-preview" aria-labelledby="preview-heading">
+        <div className="home-gallery-heading">
+          <div>
+            <p className="wedding-kicker">OUR STORY IN PICTURES</p>
+            <h2 id="preview-heading">A glimpse of us.</h2>
+            <p>A few moments we hold close, as we look forward to celebrating with you.</p>
+          </div>
+          <Link href="/gallery">Explore the gallery <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <Link className="home-gallery-photos" href="/gallery" aria-label="Explore Princess and Chijioke’s photo gallery">
+          <Image src="/gallery/01-our-portrait.jpg" width={1280} height={1600} alt="Princess and Chijioke standing together" sizes="(max-width: 700px) 42vw, 25vw" />
+          <Image src="/gallery/04-princess-and-chijioke.jpg" width={1280} height={1600} alt="A portrait of Princess and Chijioke" sizes="(max-width: 700px) 42vw, 25vw" />
+          <Image src="/gallery/05-a-moment-together.jpg" width={1280} height={1600} alt="Princess and Chijioke in traditional attire" sizes="(max-width: 700px) 42vw, 25vw" />
+        </Link>
+      </section>
       <section className="guest-faq" aria-labelledby="faq-heading">
         <p className="wedding-kicker">GOOD TO KNOW</p>
         <h2 id="faq-heading">A little help for the day.</h2>
@@ -122,12 +137,6 @@ export default function Home() {
           </details>
         </div>
       </section>
-      <div className="home-gallery-link">
-        <p>A little glimpse of our celebration.</p>
-        <Link href="/gallery">
-          Visit the gallery <ArrowUpRight size={17} />
-        </Link>
-      </div>
     </WeddingFrame>
   );
 }
