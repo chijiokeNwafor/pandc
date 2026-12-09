@@ -1368,10 +1368,15 @@ h1 em {
   color: #6f8475;
   margin-top: 28px;
 }
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
 .calendar-link {
   display: block;
   width: fit-content;
-  margin-top: 18px;
   color: #35594c;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1728,7 +1733,7 @@ h1 em {
   .hero-copy {
     text-align: center;
   }
-  .calendar-link { margin-left: auto; margin-right: auto; }
+  .hero-actions { align-items: center; }
   .hero-copy h1 {
     font-size: 64px;
     margin: 18px 0;

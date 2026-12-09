@@ -22,12 +22,14 @@ export default function Home() {
             <strong>18 December 2026</strong>
             <span>LAGOS, NIGERIA</span>
           </div>
-          <a className="wedding-button" href="#the-day">
-            Explore the wedding day ↓
-          </a>
-          <a className="calendar-link" href="/wedding-ceremony.ics" download>
-            Add ceremony to calendar
-          </a>
+          <div className="hero-actions">
+            <a className="wedding-button" href="#the-day">
+              Explore the wedding day ↓
+            </a>
+            <a className="calendar-link" href="/wedding-ceremony.ics" download>
+              Add ceremony to calendar
+            </a>
+          </div>
         </div>
         <div className="hero-art">
           <Image
