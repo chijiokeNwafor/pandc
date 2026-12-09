@@ -8,7 +8,7 @@ const origin = new URL(process.env.SITE_ORIGIN).origin;
 const { guests } = JSON.parse(
   await fs.readFile('work/verification.json', 'utf8'),
 );
-const image = await loadImage('public/invitation.png');
+const image = await loadImage('public/reception-invitation.png');
 const source = createCanvas(1142, 1600),
   sourceCtx = source.getContext('2d');
 sourceCtx.drawImage(image, 0, 0);
