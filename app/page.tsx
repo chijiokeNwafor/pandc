@@ -71,7 +71,6 @@ export default function Home() {
                 <br />
                 Isolo, Lagos, Nigeria
               </p>
-              <p>Hall accessible from 2:00 PM</p>
             </div>
           </article>
         </div>

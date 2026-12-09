@@ -11,6 +11,10 @@ const ceremonyMap =
   'https://www.google.com/maps?kgmid=/g/1tf916pk&daddr=126+Okota+Rd,+Ilasamaja,+Lagos+100264,+Lagos';
 const receptionMap =
   'https://www.google.com/maps/dir/6.522676,3.310226/Hillcrest+Events+Center,+46+Ago+Palace+Way,+Ilasamaja,+Lagos+102214,+Lagos/@6.5203873,3.3077376,2451m/data=!3m2!1e3!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x103b8eec20a7fcef:0xa4600dc9970da2a9!2m2!1d3.3139438!2d6.5108384?entry=ttu';
+const ceremonyEmbed =
+  'https://maps.google.com/maps?q=126%20Okota%20Road%2C%20Ilasamaja%2C%20Lagos&output=embed';
+const receptionEmbed =
+  'https://maps.google.com/maps?q=Hillcrest%20Events%20Center%2C%2046%20Ago%20Palace%20Way%2C%20Lagos&output=embed';
 
 export default function Venue() {
   return (
@@ -40,6 +44,14 @@ export default function Venue() {
               Lagos 100264, Nigeria
             </p>
             <p className="venue-time">10:00 AM</p>
+            <iframe
+              className="venue-map"
+              title="Map showing the ceremony venue at RCCG Cornerstone"
+              src={ceremonyEmbed}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
             <a
               href={ceremonyMap}
               target="_blank"
@@ -60,10 +72,17 @@ export default function Venue() {
               <br />
               Lagos 102214, Nigeria
             </p>
-            <p className="venue-time">Hall accessible from 2:00 PM</p>
             <p className="venue-note">
               The reception follows the ceremony and photographs.
             </p>
+            <iframe
+              className="venue-map"
+              title="Map showing the reception venue at Hillcrest Events Center"
+              src={receptionEmbed}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
             <a
               href={receptionMap}
               target="_blank"
