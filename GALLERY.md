@@ -11,7 +11,7 @@ public/gallery/
 
 - Supported formats: JPG, JPEG, PNG, WebP, GIF, and AVIF. Convert HEIC photos to JPG first.
 - Subfolders are supported. Hidden files, hidden folders, and symbolic links are ignored.
-- Images appear in filename order, with numeric sorting. Use prefixes such as `01-`, `02-`, and `03-` to choose an order.
+- The current featured photos follow the order in `lib/gallery.ts`. New photos appear afterwards in filename order; use prefixes such as `01-`, `02-`, and `03-` to order new photos.
 - Captions come from filenames: `01-our-engagement.jpg` becomes **Our engagement**. Dashes and underscores become spaces, and the ordering prefix is hidden.
 - Each image opens in an enlarged viewer with Previous/Next controls and arrow-key navigation.
 - Remove a photo from this folder to remove it from the gallery. Rename it to change its caption or order.

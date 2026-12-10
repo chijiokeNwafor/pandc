@@ -62,5 +62,13 @@
     "height": 1600,
     "title": "A special moment",
     "alt": "A special moment"
+  },
+  {
+    "id": "gallery/09-traditional-portrait.jpg",
+    "src": "/gallery/09-traditional-portrait.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Traditional portrait",
+    "alt": "Traditional portrait"
   }
 ]
