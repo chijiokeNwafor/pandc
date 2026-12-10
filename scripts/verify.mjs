@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import jsQR from 'jsqr';
 import { parseGuestCsv } from '../lib/csv.ts';
-import { drawPersonalization } from '../lib/invitation.ts';
+import { drawGuestName, drawPersonalization, layoutGuestName } from '../lib/invitation.ts';
 import { DEFAULT_PLACEMENT, IMAGE_WIDTH, IMAGE_HEIGHT, normalizePlacement } from '../lib/model.ts';
 const origin = process.env.TEST_ORIGIN;
 assert.ok(
@@ -192,10 +192,20 @@ console.log(
 );
 await fs.mkdir('work/test-invitations', { recursive: true });
 const original = await loadImage('public/reception-access-card.png');
+const nameTestCanvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT);
+const nameTestContext = nameTestCanvas.getContext('2d');
+for (const name of ['Nnamdi Uzoewulu', 'Oluwaseun Chukwudebelu Onyedikachukwu Nwachukwu']) {
+  const layout = layoutGuestName(nameTestContext, name);
+  nameTestContext.font = `${layout.size}px Georgia, serif`;
+  assert.ok(layout.lines.length <= 3);
+  assert.equal(layout.lines.join('').replace(/\s/g, ''), name.replace(/\s/g, ''));
+  assert.ok(layout.lines.every((line) => nameTestContext.measureText(line).width <= 400));
+}
 for (const [i, guest] of fixture.entries()) {
   const canvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT),
     ctx = canvas.getContext('2d');
   ctx.drawImage(original, 0, 0);
+  drawGuestName(ctx, guest.name);
   const url = `${hosted}/pass/${guest.token}`;
   drawPersonalization(ctx, url, DEFAULT_PLACEMENT);
   const pixels = ctx.getImageData(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
@@ -213,6 +223,7 @@ for (const [i, guest] of fixture.entries()) {
     for (let y = 0; y < IMAGE_HEIGHT; y++)
       for (let x = 0; x < IMAGE_WIDTH; x++) {
         if (x >= DEFAULT_PLACEMENT.x && x < DEFAULT_PLACEMENT.x + DEFAULT_PLACEMENT.size && y >= DEFAULT_PLACEMENT.y && y < DEFAULT_PLACEMENT.y + DEFAULT_PLACEMENT.size) continue;
+        if (x >= 900 && x < 1340 && y >= 235 && y < 390) continue;
         const pos = (y * IMAGE_WIDTH + x) * 4;
         for (let c = 0; c < 4; c++)
           assert.equal(

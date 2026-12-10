@@ -5,6 +5,51 @@ import {
   normalizePlacement,
   type Placement,
 } from './model';
+const NAME_WIDTH = 400;
+const NAME_CENTER_X = 1120;
+
+export function layoutGuestName(ctx: CanvasRenderingContext2D, name: string) {
+  const cleaned = name.trim().replace(/\s+/g, ' ');
+  for (let size = 32; size >= 10; size--) {
+    ctx.font = `${size}px Georgia, serif`;
+    const lines: string[] = [];
+    let line = '';
+    for (const char of Array.from(cleaned)) {
+      const candidate = line + char;
+      if (line && ctx.measureText(candidate).width > NAME_WIDTH) {
+        const lastSpace = line.lastIndexOf(' ');
+        if (lastSpace > 0) {
+          lines.push(line.slice(0, lastSpace));
+          line = line.slice(lastSpace + 1) + char;
+        } else {
+          lines.push(line.trim());
+          line = char.trimStart();
+        }
+      } else {
+        line = candidate;
+      }
+    }
+    if (line.trim()) lines.push(line.trim());
+    if (lines.length <= 3) return { lines, size };
+  }
+  throw new Error('The guest name is too long to fit on the invitation.');
+}
+
+export function drawGuestName(ctx: CanvasRenderingContext2D, name: string) {
+  const { lines, size } = layoutGuestName(ctx, name);
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#866221';
+  ctx.font = '16px Georgia, serif';
+  ctx.fillText('PREPARED FOR', NAME_CENTER_X, 258);
+  ctx.fillStyle = '#193f3f';
+  ctx.font = `${size}px Georgia, serif`;
+  const lineHeight = size * 1.2;
+  const start = 317 - ((lines.length - 1) * lineHeight) / 2;
+  lines.forEach((line, index) => ctx.fillText(line, NAME_CENTER_X, start + index * lineHeight));
+  ctx.restore();
+}
 export function drawPersonalization(
   ctx: CanvasRenderingContext2D,
   url: string,
@@ -51,7 +96,7 @@ export function drawPersonalization(
   ctx.textBaseline = 'middle';
   ctx.fillText('P&C', centerX, centerY + 1);
 }
-export async function createInvitation(url: string, placement: Placement) {
+export async function createInvitation(url: string, placement: Placement, guestName: string) {
   const canvas = document.createElement('canvas');
   canvas.width = IMAGE_WIDTH;
   canvas.height = IMAGE_HEIGHT;
@@ -61,6 +106,7 @@ export async function createInvitation(url: string, placement: Placement) {
   img.src = '/reception-access-card.png';
   await img.decode();
   ctx.drawImage(img, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+  drawGuestName(ctx, guestName);
   drawPersonalization(ctx, url, placement);
   return canvas;
 }

@@ -136,7 +136,7 @@ export default function Studio({
       return;
     }
     let cancelled = false;
-    createInvitation(`${origin}/pass/${selected.token}`, placement)
+    createInvitation(`${origin}/pass/${selected.token}`, placement, selected.name)
       .then((canvas) => {
         if (cancelled) return;
         setImageError('');
@@ -229,6 +229,7 @@ export default function Studio({
       const canvas = await createInvitation(
         `${origin}/pass/${selected.token}`,
         placement,
+        selected.name,
       );
       downloadBlob(
         await canvasBlob(canvas),
@@ -259,6 +260,7 @@ export default function Studio({
         const canvas = await createInvitation(
           `${origin}/pass/${guest.token}`,
           placement,
+          guest.name,
         );
         const blob = await canvasBlob(canvas);
         const file = new ZipPassThrough(invitationFilename(guest.name, i));
