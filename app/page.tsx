@@ -136,6 +136,10 @@ export default function Home() {
             <p>The ceremony is at RCCG Cornerstone, My Father’s House, and the reception is at Hillcrest Events Center. <Link href="/venue">Find addresses and directions</Link>.</p>
           </details>
           <details>
+            <summary>Where should I park my car?</summary>
+            <p>We’re confirming the parking arrangements and will share the details here soon.</p>
+          </details>
+          <details>
             <summary>Who can I contact if I have questions?</summary>
             <div className="faq-contacts">
               <p><strong>Invitation issues</strong><br />Leonard · <a href="tel:+2347036611043">+234 703 661 1043</a></p>
