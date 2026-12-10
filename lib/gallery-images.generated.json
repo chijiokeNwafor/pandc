@@ -46,5 +46,21 @@
     "height": 1600,
     "title": "Our celebration",
     "alt": "Our celebration"
+  },
+  {
+    "id": "gallery/07-together-in-white.jpg",
+    "src": "/gallery/07-together-in-white.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "Together in white",
+    "alt": "Together in white"
+  },
+  {
+    "id": "gallery/08-a-special-moment.jpg",
+    "src": "/gallery/08-a-special-moment.jpg",
+    "width": 1280,
+    "height": 1600,
+    "title": "A special moment",
+    "alt": "A special moment"
   }
 ]
