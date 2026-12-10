@@ -10,7 +10,7 @@ export default function Home() {
       <aside className="invitation-notice" aria-label="Invitation information">
         <div className="invitation-notice-message">
           <strong>A little note for our guests</strong>
-          <span>Your presence means so much to us. Kindly bring your invitation, reserved just for you. 🤍</span>
+          <span>We can’t wait to celebrate with you. Please bring your invitation, as it admits one guest. 🤍</span>
         </div>
       </aside>
       <section className="wedding-hero">
