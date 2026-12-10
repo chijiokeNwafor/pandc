@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/venue', label: 'Venue' },
@@ -38,9 +37,6 @@ export default function WeddingFrame({
             </Link>
           ))}
         </nav>
-        <Link href="/organizer" className="organizer-link">
-          Organizer <ArrowUpRight size={14} />
-        </Link>
       </header>
       <main id="wedding-content">{children}</main>
       <footer className="wedding-footer">

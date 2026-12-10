@@ -1153,14 +1153,6 @@ h1 em {
   color: #193f3f;
   border-color: #193f3f;
 }
-.organizer-link {
-  justify-self: end;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 12px;
-  color: #718276;
-}
 .wedding-kicker {
   font-size: 12px !important;
   letter-spacing: 0.16em;
@@ -1704,7 +1696,7 @@ h1 em {
     min-height: 82px;
     padding: 0 5%;
     gap: 14px;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
   }
   .wedding-wordmark {
     font-size: 36px;
@@ -1718,12 +1710,6 @@ h1 em {
   }
   .wedding-nav nav a {
     font-size: 14px;
-  }
-  .organizer-link {
-    font-size: 12px;
-  }
-  .organizer-link svg {
-    display: none;
   }
   .wedding-hero {
     grid-template-columns: 1fr;
@@ -1858,9 +1844,6 @@ h1 em {
   }
   .wedding-nav nav {
     gap: 14px;
-  }
-  .organizer-link {
-    font-size: 10px;
   }
   .hero-copy h1 {
     font-size: 55px;
@@ -2368,5 +2351,4 @@ h1 em {
     justify-content: space-between;
     gap: 10px;
   }
-  .organizer-link { grid-column: 2; grid-row: 1; }
 }
