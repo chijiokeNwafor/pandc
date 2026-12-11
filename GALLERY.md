@@ -13,7 +13,7 @@ public/gallery/
 - Subfolders are supported. Hidden files, hidden folders, and symbolic links are ignored.
 - The current featured photos follow the order in `lib/gallery.ts`. New photos appear afterwards in filename order; use prefixes such as `01-`, `02-`, and `03-` to order new photos.
 - Captions come from filenames: `01-our-engagement.jpg` becomes **Our engagement**. Dashes and underscores become spaces, and the ordering prefix is hidden.
-- Each image opens in an enlarged viewer with Previous/Next controls and arrow-key navigation.
+- Each photo opens in a full-screen viewer. Guests can browse with the arrow buttons, the arrow keys, or by swiping on a phone, and close it with the × button, Escape, or the Back button.
 - Remove a photo from this folder to remove it from the gallery. Rename it to change its caption or order.
 - Photos retain their original bytes and dimensions. Resize very large photos before adding them to keep the gallery quick to load.
 

@@ -15,6 +15,7 @@ import {
   LoaderCircle,
   AlertCircle,
   ChevronRight,
+  ScanLine,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -60,6 +61,8 @@ import {
   invitationFilename,
 } from '@/lib/invitation';
 import { Zip, ZipPassThrough } from 'fflate';
+import { formatPhone } from '@/lib/utils';
+import { signOutOrganizer } from '@/app/signin/actions';
 
 type Props = {
   owner: boolean;
@@ -290,6 +293,8 @@ export default function Studio({
       setPlacement((p) => normalizePlacement({ ...p, [key]: value }));
   }
   const checked = guests.filter((g) => g.checked_in_at).length;
+  // Only show the Location column when the imported list actually has one.
+  const showLocation = guests.some((g) => g.location);
   return (
     <main className="workspace">
       <header className="topbar">
@@ -304,16 +309,14 @@ export default function Studio({
             Wedding website <ArrowUpRight size={14} />
           </a>
           <span className="event-date">
-            18 DECEMBER 2026 <i /> LAGOS
+            18 December 2026 <i /> Lagos
           </span>
           {signedIn && (
-            <a
-              className="signout"
-              href="/api/auth/signout?callbackUrl=/"
-              target="_top"
-            >
-              Sign out
-            </a>
+            <form className="signout-form" action={signOutOrganizer}>
+              <button type="submit" className="signout">
+                Sign out
+              </button>
+            </form>
           )}
         </div>
       </header>
@@ -430,7 +433,9 @@ export default function Studio({
             <>
               <div className="guest-list-heading">
                 <h3>Invited guests</h3>
-                <a href="/organizer/scanner">Open scanner</a>
+                <a href="/organizer/scanner">
+                  <ScanLine size={14} aria-hidden="true" /> Open scanner
+                </a>
                 <span>
                   <span className="status-dot" />
                   {checked} checked in
@@ -447,7 +452,7 @@ export default function Studio({
                     <TableHeader>
                       <TableRow>
                         <TableHead>Guest</TableHead>
-                        <TableHead>Location</TableHead>
+                        {showLocation && <TableHead>Location</TableHead>}
                         <TableHead>Status</TableHead>
                         <TableHead>
                           <span className="sr-only">Select invitation</span>
@@ -474,14 +479,18 @@ export default function Studio({
                               </span>
                               <span>
                                 <strong>{guest.name}</strong>
-                                {guest.mobile && <small>{guest.mobile}</small>}
+                                {guest.mobile && (
+                                  <small>{formatPhone(guest.mobile)}</small>
+                                )}
                                 {guest.handle && <small>{guest.handle}</small>}
                               </span>
                             </button>
                           </TableCell>
-                          <TableCell className="location-cell">
-                            {guest.location || '—'}
-                          </TableCell>
+                          {showLocation && (
+                            <TableCell className="location-cell">
+                              {guest.location || '—'}
+                            </TableCell>
+                          )}
                           <TableCell>
                             <span
                               className={`status-badge ${guest.checked_in_at ? 'is-used' : ''}`}
@@ -688,7 +697,7 @@ export default function Studio({
       <footer className="studio-footer">
         <span>PRINCESS & CHIJIOKE</span>
         <span>Made for a day to remember.</span>
-        <span>18.12.2026</span>
+        <span>18 December 2026</span>
       </footer>
       <Dialog
         open={Boolean(preview)}
@@ -739,7 +748,7 @@ export default function Studio({
                   {preview.rows.map((row, i) => (
                     <TableRow key={i}>
                       <TableCell>{row.name}</TableCell>
-                      <TableCell>{row.mobile || '—'}</TableCell>
+                      <TableCell>{row.mobile ? formatPhone(row.mobile) : '—'}</TableCell>
                       <TableCell>{row.location || '—'}</TableCell>
                     </TableRow>
                   ))}

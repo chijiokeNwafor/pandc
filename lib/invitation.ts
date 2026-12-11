@@ -7,11 +7,30 @@ import {
 } from './model';
 const NAME_WIDTH = 400;
 const NAME_CENTER_X = 1120;
+// The site's web serif (Gelasio, drawn to Georgia's metrics), so every exported
+// invitation looks the same whichever phone or laptop it was made on.
+let serifFont = 'Georgia, serif';
+async function loadSerifFont() {
+  if (typeof document === 'undefined') return;
+  const family = getComputedStyle(document.documentElement)
+    .getPropertyValue('--font-gelasio')
+    .trim();
+  if (!family) return;
+  try {
+    await Promise.all([
+      document.fonts.load(`32px ${family}`),
+      document.fonts.load(`bold 32px ${family}`),
+    ]);
+    serifFont = `${family}, Georgia, serif`;
+  } catch {
+    // Keep the Georgia fallback if the web font cannot load.
+  }
+}
 
 export function layoutGuestName(ctx: CanvasRenderingContext2D, name: string) {
   const cleaned = name.trim().replace(/\s+/g, ' ');
   for (let size = 32; size >= 10; size--) {
-    ctx.font = `${size}px Georgia, serif`;
+    ctx.font = `${size}px ${serifFont}`;
     const lines: string[] = [];
     let line = '';
     for (const char of Array.from(cleaned)) {
@@ -41,10 +60,10 @@ export function drawGuestName(ctx: CanvasRenderingContext2D, name: string) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#866221';
-  ctx.font = '16px Georgia, serif';
+  ctx.font = `16px ${serifFont}`;
   ctx.fillText('PREPARED FOR', NAME_CENTER_X, 258);
   ctx.fillStyle = '#193f3f';
-  ctx.font = `${size}px Georgia, serif`;
+  ctx.font = `${size}px ${serifFont}`;
   const lineHeight = size * 1.2;
   const start = 317 - ((lines.length - 1) * lineHeight) / 2;
   lines.forEach((line, index) => ctx.fillText(line, NAME_CENTER_X, start + index * lineHeight));
@@ -81,7 +100,7 @@ export function drawPersonalization(
   const centerX = left + qrSize / 2;
   const centerY = top + qrSize / 2;
   const fontSize = Math.round(qrSize * 0.105);
-  ctx.font = `bold ${fontSize}px Georgia`;
+  ctx.font = `bold ${fontSize}px ${serifFont}`;
   const logoWidth = Math.ceil(ctx.measureText('P&C').width) + 10;
   const logoHeight = fontSize + 12;
   ctx.fillStyle = '#ffffff';
@@ -104,7 +123,7 @@ export async function createInvitation(url: string, placement: Placement, guestN
   if (!ctx) throw new Error('Your browser could not prepare the invitation.');
   const img = new Image();
   img.src = '/reception-access-card.png';
-  await img.decode();
+  await Promise.all([img.decode(), loadSerifFont()]);
   ctx.drawImage(img, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
   drawGuestName(ctx, guestName);
   drawPersonalization(ctx, url, placement);

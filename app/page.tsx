@@ -1,17 +1,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Church, MapPin } from 'lucide-react';
+import { ArrowUpRight, Church, Heart, MapPin } from 'lucide-react';
 import WeddingFrame from '@/components/wedding-frame';
 import WeddingCountdown from '@/components/wedding-countdown';
 export const metadata = { title: 'Princess & Chijioke | Our Wedding' };
 export default function Home() {
   return (
     <WeddingFrame active="/">
-      <aside className="invitation-notice" aria-label="Invitation information">
-        <div className="invitation-notice-message">
-          <strong>A little note for our guests</strong>
-          <span>We can’t wait to celebrate with you. Please bring your invitation, as it admits one guest. 🤍</span>
-        </div>
+      <aside className="invitation-notice" aria-labelledby="invitation-notice-label">
+        <p className="invitation-notice-label" id="invitation-notice-label">
+          A little note for our guests
+        </p>
+        <p className="invitation-notice-message">
+          We can’t wait to celebrate with you. Please bring your invitation, as
+          it admits one{' '}
+          {/* Keeps the heart on the same line as the last word. */}
+          <span className="invitation-notice-end">
+            guest.
+            <Heart
+              className="invitation-notice-heart"
+              size={14}
+              fill="currentColor"
+              strokeWidth={0}
+              aria-hidden="true"
+            />
+          </span>
+        </p>
       </aside>
       <section className="wedding-hero">
         <div className="hero-copy">
@@ -31,7 +45,7 @@ export default function Home() {
           </div>
           <div className="hero-actions">
             <a className="wedding-button" href="#the-day">
-              Explore the wedding day ↓
+              Explore the wedding day <span className="button-arrow" aria-hidden="true">↓</span>
             </a>
             <a className="calendar-link" href="/wedding-ceremony.ics" download>
               Add ceremony to calendar
@@ -51,7 +65,7 @@ export default function Home() {
       </section>
       <WeddingCountdown />
       <section className="wedding-day" id="the-day">
-        <div className="day-intro">
+        <div className="day-intro" data-reveal>
           <p className="wedding-kicker">SAVE THE DATE</p>
           <h2>
             One beautiful day.
@@ -64,18 +78,18 @@ export default function Home() {
           </Link>
         </div>
         <div className="day-events">
-          <article className="event-detail">
+          <article className="event-detail" data-reveal>
             <div className="event-icon">
               <Church size={24} strokeWidth={1.4} />
             </div>
             <div>
-              <p className="wedding-kicker">THE CEREMONY · 10 AM</p>
+              <p className="wedding-kicker">THE CEREMONY · 10:00 AM</p>
               <h3>RCCG Cornerstone</h3>
               <p className="venue-subtitle">My Father’s House</p>
               <p>Okota, Lagos</p>
             </div>
           </article>
-          <article className="event-detail">
+          <article className="event-detail" data-reveal>
             <div className="event-icon">
               <MapPin size={24} strokeWidth={1.4} />
             </div>
@@ -90,22 +104,22 @@ export default function Home() {
       <section className="wedding-colours">
         <p className="wedding-kicker">COLOURS OF THE DAY</p>
         <div>
-          <span>
+          <span data-reveal>
             <i className="swatch-mint" />
             Mint green
           </span>
-          <span>
+          <span data-reveal>
             <i className="swatch-blush" />
             Blush pink
           </span>
-          <span>
+          <span data-reveal>
             <i className="swatch-emerald" />
             Emerald green
           </span>
         </div>
       </section>
       <section className="home-gallery-preview" aria-labelledby="preview-heading">
-        <div className="home-gallery-heading">
+        <div className="home-gallery-heading" data-reveal>
           <div>
             <p className="wedding-kicker">OUR STORY IN PICTURES</p>
             <h2 id="preview-heading">A glimpse of us.</h2>
@@ -113,13 +127,13 @@ export default function Home() {
           </div>
           <Link href="/gallery">Explore the gallery <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
-        <Link className="home-gallery-photos" href="/gallery" aria-label="Explore Princess and Chijioke’s photo gallery">
+        <Link className="home-gallery-photos" data-reveal href="/gallery" aria-label="Explore Princess and Chijioke’s photo gallery">
           <Image src="/gallery/01-our-portrait.jpg" width={1280} height={1600} alt="Princess and Chijioke standing together" sizes="(max-width: 700px) 42vw, 25vw" />
-          <Image src="/gallery/04-princess-and-chijioke.jpg" width={1280} height={1600} alt="A portrait of Princess and Chijioke" sizes="(max-width: 700px) 42vw, 25vw" />
+          <Image src="/gallery/04-princess-and-Chijioke.jpg" width={1280} height={1600} alt="A portrait of Princess and Chijioke" sizes="(max-width: 700px) 42vw, 25vw" />
           <Image src="/gallery/05-a-moment-together.jpg" width={1280} height={1600} alt="Princess and Chijioke in traditional attire" sizes="(max-width: 700px) 42vw, 25vw" />
         </Link>
       </section>
-      <section className="guest-faq" aria-labelledby="faq-heading">
+      <section className="guest-faq" aria-labelledby="faq-heading" data-reveal>
         <p className="wedding-kicker">GOOD TO KNOW</p>
         <h2 id="faq-heading">A little help for the day.</h2>
         <div className="faq-list">
