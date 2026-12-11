@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import RevealOnScroll from '@/components/reveal-on-scroll';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/venue', label: 'Venue' },
@@ -9,7 +10,7 @@ export default function WeddingFrame({
   active,
   children,
 }: {
-  active: '/' | '/venue' | '/gallery' | '/gifts';
+  active?: '/' | '/venue' | '/gallery' | '/gifts';
   children: React.ReactNode;
 }) {
   return (
@@ -43,9 +44,10 @@ export default function WeddingFrame({
         <Link href="/" className="footer-couple">
           Princess <em>&</em> Chijioke
         </Link>
-        <span>18 DECEMBER 2026 · LAGOS</span>
+        <span>18 December 2026 · Lagos</span>
         <p>With love, always.</p>
       </footer>
+      <RevealOnScroll />
     </div>
   );
 }

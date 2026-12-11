@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
+import { Geist, Gelasio } from 'next/font/google';
 import './globals.css';
 const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
+// Gelasio is drawn to Georgia's metrics, so headings keep the same size and
+// line breaks, but now render identically on Android, iPhone and desktop.
+const gelasio = Gelasio({
+  variable: '--font-gelasio',
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  fallback: ['Georgia', 'serif'],
+  adjustFontFallback: false,
+});
 export const metadata: Metadata = {
   title: 'Princess & Chijioke | Our Wedding',
   description:
@@ -13,8 +22,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${geist.variable} antialiased`}>{children}</body>
+    // Font variables live on <html> so :root tokens like --font-serif resolve.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geist.variable} ${gelasio.variable}`}
+    >
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

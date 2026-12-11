@@ -9,7 +9,9 @@ function credentialVersion() {
     .update(process.env.ADMIN_PASSWORD_HASH ?? '')
     .digest('hex');
 }
-export const { handlers, auth } = NextAuth({
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Branded sign-in page; Auth.js errors land there too.
+  pages: { signIn: '/signin', error: '/signin' },
   // 16 hours, so one sign-in lasts from the morning ceremony through the reception.
   session: { strategy: 'jwt', maxAge: 16 * 60 * 60 },
   providers: [

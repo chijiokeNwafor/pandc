@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 
 export default function CopyAccount({
   value,
@@ -9,29 +10,45 @@ export default function CopyAccount({
   value: string;
   label: string;
 }) {
-  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const reset = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(reset.current), []);
 
   async function copy() {
+    window.clearTimeout(reset.current);
     try {
       await navigator.clipboard.writeText(value);
-      setMessage('Copied');
+      setStatus('copied');
+      reset.current = window.setTimeout(() => setStatus('idle'), 2000);
     } catch {
-      setMessage('Unable to copy. Please select the number instead.');
+      setStatus('failed');
     }
   }
 
+  const copied = status === 'copied';
   return (
     <span className="account-copy-wrap">
       <button
         type="button"
-        className="account-copy"
+        className={`account-copy${copied ? ' is-copied' : ''}`}
         onClick={() => void copy()}
         aria-label={`Copy ${label}`}
       >
-        Copy
+        {copied ? (
+          <Check size={14} aria-hidden="true" />
+        ) : (
+          <Copy size={14} aria-hidden="true" />
+        )}
+        {copied ? 'Copied' : 'Copy'}
       </button>
-      <output className="account-copy-status">
-        {message}
+      <output
+        className={status === 'failed' ? 'account-copy-status' : 'sr-only'}
+      >
+        {copied
+          ? `${label} copied`
+          : status === 'failed'
+            ? 'Unable to copy. Please select it instead.'
+            : ''}
       </output>
     </span>
   );

@@ -7,6 +7,69 @@ export const metadata = {
   description: 'A note of thanks from Princess and Chijioke.',
 };
 
+type Field = {
+  label: string;
+  value: string;
+  /** Accessible name for the copy button; fields without one are not copyable. */
+  copy?: string;
+  /** Show the value in groups of four, the usual way to print an IBAN. */
+  grouped?: boolean;
+};
+
+const accounts: { currency: string; bank: string; fields: Field[] }[] = [
+  {
+    currency: 'NAIRA · NGN',
+    bank: 'Providus Bank',
+    fields: [
+      { label: 'Account name', value: 'Agu Nnenna Princess' },
+      {
+        label: 'Account number',
+        value: '6506332258',
+        copy: 'Providus account number',
+      },
+    ],
+  },
+  {
+    currency: 'US DOLLARS & POUNDS · USD / GBP',
+    bank: 'Revolut Bank',
+    fields: [
+      { label: 'Account name', value: 'Chijioke Nwafor' },
+      {
+        label: 'Account number / IBAN',
+        value: 'LT553250009584088250',
+        copy: 'Revolut IBAN',
+        grouped: true,
+      },
+      { label: 'SWIFT code', value: 'RVUALT2V', copy: 'Revolut SWIFT code' },
+      {
+        label: 'Sort code / routing code / BIC',
+        value: 'REVOLT21',
+        copy: 'Revolut sort code, routing code or BIC',
+      },
+    ],
+  },
+  {
+    currency: 'EURO · EUR',
+    bank: 'Millennium BCP',
+    fields: [
+      { label: 'Account name', value: 'Chijioke Nwafor' },
+      {
+        label: 'IBAN',
+        value: 'PT50003300004571198206005',
+        copy: 'Millennium BCP IBAN',
+        grouped: true,
+      },
+      {
+        label: 'BIC / SWIFT code',
+        value: 'BCOMPTPL',
+        copy: 'Millennium BCP BIC or SWIFT code',
+      },
+    ],
+  },
+];
+
+const groupInFours = (value: string) => value.replace(/(.{4})(?=.)/g, '$1 ');
+
 export default function Gifts() {
   return (
     <WeddingFrame active="/gifts">
@@ -28,80 +91,33 @@ export default function Gifts() {
           <p className="gifts-signature">With love, Princess & Chijioke</p>
         </div>
         <div className="gift-accounts">
-          <h2>For those who wish to give</h2>
+          <h2 data-reveal>For those who wish to give</h2>
           <div className="gift-account-grid">
-            <article className="gift-account">
-              <p className="wedding-kicker">NAIRA · NGN</p>
-              <h3>Providus Bank</h3>
-              <dl>
-                <div>
-                  <dt>Account name</dt>
-                  <dd>Agu Nnenna Princess</dd>
-                </div>
-                <div>
-                  <dt>Account number</dt>
-                  <dd className="account-value">
-                    6506332258{' '}
-                    <CopyAccount
-                      value="6506332258"
-                      label="Providus account number"
-                    />
-                  </dd>
-                </div>
-              </dl>
-            </article>
-            <article className="gift-account">
-              <p className="wedding-kicker">US DOLLARS & POUNDS · USD / GBP</p>
-              <h3>Revolut Bank</h3>
-              <dl>
-                <div>
-                  <dt>Beneficiary</dt>
-                  <dd>Chijioke Nwafor</dd>
-                </div>
-                <div>
-                  <dt>Account number / IBAN</dt>
-                  <dd className="account-value">
-                    LT553250009584088250{' '}
-                    <CopyAccount
-                      value="LT553250009584088250"
-                      label="Revolut IBAN"
-                    />
-                  </dd>
-                </div>
-                <div>
-                  <dt>SWIFT code</dt>
-                  <dd>RVUALT2V</dd>
-                </div>
-                <div>
-                  <dt>Sort code / routing code / BIC</dt>
-                  <dd>REVOLT21</dd>
-                </div>
-              </dl>
-            </article>
-            <article className="gift-account">
-              <p className="wedding-kicker">EURO · EUR</p>
-              <h3>Millennium BCP</h3>
-              <dl>
-                <div>
-                  <dt>Account name</dt>
-                  <dd>Chijioke Nwafor</dd>
-                </div>
-                <div>
-                  <dt>IBAN</dt>
-                  <dd className="account-value">
-                    PT50003300004571198206005{' '}
-                    <CopyAccount
-                      value="PT50003300004571198206005"
-                      label="Millennium BCP IBAN"
-                    />
-                  </dd>
-                </div>
-                <div>
-                  <dt>BIC / SWIFT code</dt>
-                  <dd>BCOMPTPL</dd>
-                </div>
-              </dl>
-            </article>
+            {accounts.map((account) => (
+              <article className="gift-account" key={account.bank} data-reveal>
+                <p className="wedding-kicker">{account.currency}</p>
+                <h3>{account.bank}</h3>
+                <dl>
+                  {account.fields.map((field) => (
+                    <div key={field.label}>
+                      <dt>{field.label}</dt>
+                      {field.copy ? (
+                        <dd className="account-value">
+                          <span className="account-number">
+                            {field.grouped
+                              ? groupInFours(field.value)
+                              : field.value}
+                          </span>
+                          <CopyAccount value={field.value} label={field.copy} />
+                        </dd>
+                      ) : (
+                        <dd>{field.value}</dd>
+                      )}
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
           </div>
         </div>
         <Link className="gifts-return" href="/">

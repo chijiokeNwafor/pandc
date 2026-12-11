@@ -31,7 +31,7 @@ export default function Venue() {
           </p>
         </header>
         <div className="venue-list">
-          <article className="venue-entry">
+          <article className="venue-entry" data-reveal>
             <div className="venue-entry-heading">
               <Church size={24} strokeWidth={1.4} />
               <p className="wedding-kicker">THE CEREMONY</p>
@@ -61,7 +61,7 @@ export default function Venue() {
               Open ceremony in Google Maps
             </a>
           </article>
-          <article className="venue-entry">
+          <article className="venue-entry" data-reveal>
             <div className="venue-entry-heading">
               <MapPin size={24} strokeWidth={1.4} />
               <p className="wedding-kicker">THE RECEPTION</p>
@@ -72,9 +72,7 @@ export default function Venue() {
               <br />
               Lagos 102214, Nigeria
             </p>
-            <p className="venue-note">
-              The reception follows the ceremony and photographs.
-            </p>
+            <p className="venue-time">After the ceremony and photographs</p>
             <iframe
               className="venue-map"
               title="Map showing the reception venue at Hillcrest Events Center"

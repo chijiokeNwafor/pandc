@@ -132,14 +132,14 @@ export default function PassCard({
           P<span>&</span>C
         </a>
         <p>PRINCESS & CHIJIOKE</p>
-        <span>18 DECEMBER 2026 · LAGOS</span>
+        <span>18 December 2026 · Lagos</span>
       </header>
       <section
         className={`pass-card ${used ? (confirmed ? 'pass-confirmed' : 'pass-used') : 'pass-pending'}`}
         aria-live="polite"
       >
         <div className="pass-card-top">
-          <span className="eyebrow">YOUR WEDDING INVITATION</span>
+          <span className="eyebrow">YOUR RECEPTION INVITATION</span>
           <ShieldCheck size={18} />
         </div>
         {state.kind === 'loading' && (
@@ -152,7 +152,7 @@ export default function PassCard({
           </div>
         )}
         {ready && (
-          <div className="pass-state">
+          <div className="pass-state" key={used ? (confirmed ? 'confirmed' : 'used') : 'pending'}>
             {/* Only an organizer's confirmation turns the pass green, so a
                 guest's own screen is never mistaken for an approved entry. */}
             <div
@@ -185,7 +185,7 @@ export default function PassCard({
                   : 'This invitation has already been used for entry.'
                 : state.canCheckIn
                   ? 'Check this is the guest in front of you, then confirm entry below.'
-                  : 'Show this pass at the entrance. An organizer will confirm your entry. We look forward to celebrating with you.'}
+                  : 'Show this pass at the reception entrance. An organizer will confirm your entry. We look forward to celebrating with you.'}
             </p>
             {used && (
               <time

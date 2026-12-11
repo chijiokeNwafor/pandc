@@ -16,7 +16,7 @@ const featuredOrder = [
   'gallery/05-a-moment-together.jpg',
   'gallery/01-our-portrait.jpg',
   'gallery/03-introduction-native-outfit.jpeg',
-  'gallery/04-princess-and-chijioke.jpg',
+  'gallery/04-princess-and-Chijioke.jpg',
   'gallery/08-a-special-moment.jpg',
   'gallery/06-our-celebration.jpg',
   'gallery/02-portrait-together.jpg',
