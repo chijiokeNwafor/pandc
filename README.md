@@ -21,6 +21,12 @@ npm run dev
 
 Open `http://localhost:3000/organizer` and choose organizer sign in. The VS Code `npm: dev` task loads the Node version in `.nvmrc`. There is no registration or automatic first-visitor ownership. Login accepts only the configured email/password, with up to 10 attempts per minute shared across instances. Sessions last 16 hours, long enough to cover the whole wedding day; if a session expires, the scanner and pass page send the organizer back to sign in. Changing the password hash invalidates existing sessions.
 
+### Guest groups and invitation downloads
+
+Guest CSVs may include a `group` column, such as `Groomsmen`, `Family (Ozy)`, or `6:30`. Groups are shown in the import preview and guest list. Guests without a group appear as **Ungrouped**. **Download all** creates a ZIP with a folder for each group, while **Download group** exports only the selected group. Folder names are made safe for common operating systems, so `6:30` becomes `6_30` in the ZIP.
+
+Existing guests retain their invitation tokens and group when a duplicate CSV is imported; re-importing does not assign or change their group. The `status` column is not used to filter imports, so remove pending or excluded guests from the final import CSV first.
+
 ### Organizer login and password reset
 
 Sign in with the email in `ADMIN_EMAIL` and the password used to generate `ADMIN_PASSWORD_HASH`. Store the password in a password manager. The hash cannot be used to recover it.

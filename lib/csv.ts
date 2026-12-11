@@ -76,6 +76,7 @@ export function parseGuestCsv(csv: string): CsvPreview {
       handle: cell('handle'),
       location: cell('location'),
       mobile: cell('phone number') || cell('mobile number'),
+      group: cell('group'),
     };
     if (!row.name) {
       issues.push({ row: rowNumber, message: 'A guest name is required.' });

@@ -3,8 +3,10 @@ import fs from 'node:fs/promises';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import jsQR from 'jsqr';
 import { parseGuestCsv } from '../lib/csv.ts';
-import { drawGuestName, drawPersonalization, layoutGuestName } from '../lib/invitation.ts';
+import { drawGuestName, drawPersonalization, invitationFilename, layoutGuestName } from '../lib/invitation.ts';
 import { DEFAULT_PLACEMENT, IMAGE_WIDTH, IMAGE_HEIGHT, normalizePlacement } from '../lib/model.ts';
+import { createGroupedArchive, groupFolders, invitationZipPath } from '../lib/group-export.ts';
+import { zipSync, unzipSync, strToU8 } from 'fflate';
 const origin = process.env.TEST_ORIGIN;
 assert.ok(
   origin && process.env.TEST_ADMIN_PASSWORD,
@@ -14,6 +16,17 @@ const hosted = origin;
 const sample = await fs.readFile('public/sample-guests.csv', 'utf8');
 const parsed = parseGuestCsv(sample);
 assert.equal(parsed.rows.length, 7);
+assert.equal(parsed.rows[0].group, 'Test group A');
+assert.equal(parseGuestCsv('name\nAda').rows[0].group, '');
+const folders = groupFolders(['Family (Ozy)', '6:30', '', 'Ungrouped', '../unsafe', 'A/B', 'A\\B']);
+assert.equal(folders.get('Family (Ozy)'), 'Family (Ozy)');
+assert.equal(folders.get('6:30'), '6_30');
+assert.notEqual(folders.get(''), folders.get('Ungrouped'));
+assert.notEqual(folders.get('A/B'), folders.get('A\\B'));
+for (const folder of folders.values()) assert.doesNotMatch(folder, /[\\/]/);
+const zipPaths = [invitationZipPath('Family (Ozy)', '001-Ada.png', folders), invitationZipPath('6:30', '002-Ben.png', folders), invitationZipPath('', '003-Cee.png', folders)];
+const archive = zipSync(Object.fromEntries(zipPaths.map((path) => [path, strToU8('sample')])));
+assert.deepEqual(Object.keys(unzipSync(archive)), zipPaths);
 assert.equal(parsed.issues.length, 0);
 assert.equal(
   parseGuestCsv('\ufeff NAME,handle,location\r\n"Doe, Jane",jane,PT\r\n\r\n')
@@ -111,6 +124,35 @@ const fixture = guests.filter((g) =>
   ),
 );
 assert.equal(fixture.length, 7);
+for (const guest of fixture) assert.equal(guest.group, parsed.rows.find((row) => row.name === guest.name)?.group);
+const artworkForArchive = await loadImage('public/reception-access-card.png');
+const renderCard = async (guest) => {
+  const canvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT), ctx = canvas.getContext('2d');
+  ctx.drawImage(artworkForArchive, 0, 0);
+  drawGuestName(ctx, guest.name);
+  drawPersonalization(ctx, `${origin}/pass/${guest.token}`, DEFAULT_PLACEMENT);
+  return new Uint8Array(canvas.toBuffer('image/png'));
+};
+let progress = 0;
+const groupedZip = await createGroupedArchive(fixture, fixture, renderCard, (value) => { progress = value; });
+assert.equal(progress, 100);
+const groupedFiles = unzipSync(new Uint8Array(await groupedZip.arrayBuffer()));
+assert.equal(Object.keys(groupedFiles).length, fixture.length);
+const expectedFolders = groupFolders(fixture.map((guest) => guest.group));
+for (const [index, guest] of fixture.entries()) {
+  const path = invitationZipPath(guest.group, invitationFilename(guest.name, index), expectedFolders);
+  assert.ok(groupedFiles[path], `Missing invitation: ${path}`);
+  const canvas = createCanvas(IMAGE_WIDTH, IMAGE_HEIGHT), ctx = canvas.getContext('2d');
+  ctx.drawImage(await loadImage(groupedFiles[path]), 0, 0);
+  const pixels = ctx.getImageData(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+  assert.equal(jsQR(new Uint8ClampedArray(pixels.data), IMAGE_WIDTH, IMAGE_HEIGHT)?.data, `${origin}/pass/${guest.token}`);
+}
+const groupA = fixture.filter((guest) => guest.group === 'Test group A');
+const groupZip = await createGroupedArchive(groupA, fixture, renderCard, () => {});
+const groupFiles = Object.keys(unzipSync(new Uint8Array(await groupZip.arrayBuffer())));
+assert.equal(groupFiles.length, groupA.length);
+assert.ok(groupFiles.every((path) => path.startsWith('Test group A/')));
+console.log('PASS grouped downloads: correct folders, one-group selection and matching personalized QR codes');
 assert.equal(new Set(fixture.map((g) => g.token)).size, 7);
 for (const guest of fixture) {
   const res = await fetch(`${origin}/api/pass/${guest.token}`);

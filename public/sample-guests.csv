@@ -1,8 +1,8 @@
-first name,last name,phone number
-Leo,Izu,12025550101
-Munach,Victor,12025550102
-Mike,Adisa,12025550103
-Chuks,Ekuh,12025550104
-Stanley,GP,12025550105
-Ayoola,Ade,12025550106
-Nath,Oni,12025550107
+first name,last name,phone number,group
+Leo,Izu,12025550101,Test group A
+Munach,Victor,12025550102,Test group A
+Mike,Adisa,12025550103,Test group A
+Chuks,Ekuh,12025550104,Test group B
+Stanley,GP,12025550105,Test group B
+Ayoola,Ade,12025550106,Test group B
+Nath,Oni,12025550107,Test group B

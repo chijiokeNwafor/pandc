@@ -668,6 +668,10 @@ h1 em {
   font-size: 12px !important;
   padding: 0 12px !important;
 }
+.group-export-controls { padding: 18px 24px 8px; display: grid; gap: 8px; color: #36594b; font-size: 13px; }
+.group-export-controls > div { display: flex; gap: 10px; flex-wrap: wrap; }
+.group-export-controls select { min-height: 44px; min-width: 0; flex: 1 1 170px; padding: 8px 12px; border: 1px solid #b7c9bd; border-radius: 6px; background: #fff; color: #193f3f; }
+.group-export-controls button { min-height: 44px; }
 .export-progress {
   padding: 16px 24px;
   font-size: 12px;

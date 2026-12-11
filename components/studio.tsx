@@ -59,7 +59,7 @@ import {
   downloadBlob,
   invitationFilename,
 } from '@/lib/invitation';
-import { Zip, ZipPassThrough } from 'fflate';
+import { createGroupedArchive, groupFolders } from '@/lib/group-export';
 
 type Props = {
   owner: boolean;
@@ -105,9 +105,12 @@ export default function Studio({
     [saving, setSaving] = useState(false),
     [adjust, setAdjust] = useState(false),
     [imageError, setImageError] = useState('');
+  const [exportGroup, setExportGroup] = useState('');
   const canvasHost = useRef<HTMLDivElement>(null),
     fileInput = useRef<HTMLInputElement>(null);
   const selected = guests.find((g) => g.token === selectedToken) || guests[0];
+  const groups = [...new Set(guests.map((guest) => guest.group || ''))];
+  const currentGroup = groups.includes(exportGroup) ? exportGroup : (groups[0] ?? '');
   const dirty = JSON.stringify(placement) !== JSON.stringify(savedPlacement);
   const refresh = useCallback(async () => {
     const data = await api<{
@@ -242,43 +245,31 @@ export default function Studio({
       setExportProgress(null);
     }
   }
-  async function exportAll() {
-    if (!guests.length || !origin) return;
+  async function exportGuests(selection: Guest[], singleGroup: boolean) {
+    if (!selection.length || !origin) return;
     setExportProgress(0);
     setError('');
     try {
-      const parts: BlobPart[] = [];
-      let zipError: Error | null = null;
-      const zip = new Zip((err, data) => {
-        if (err) {
-          zipError = err;
-          return;
-        }
-        parts.push(new Uint8Array(data).buffer);
-      });
-      for (const [i, guest] of guests.entries()) {
+      const folders = groupFolders(guests.map((guest) => guest.group || ''));
+      const archive = await createGroupedArchive(selection, guests, async (guest) => {
         const canvas = await createInvitation(
           `${origin}/pass/${guest.token}`,
           placement,
           guest.name,
         );
         const blob = await canvasBlob(canvas);
-        const file = new ZipPassThrough(invitationFilename(guest.name, i));
-        zip.add(file);
-        file.push(new Uint8Array(await blob.arrayBuffer()), true);
+        const bytes = new Uint8Array(await blob.arrayBuffer());
         canvas.width = 0;
         canvas.height = 0;
-        setExportProgress(Math.round(((i + 1) / guests.length) * 100));
-        await new Promise((resolve) => setTimeout(resolve, 0));
-        if (zipError) throw zipError;
-      }
-      zip.end();
-      if (zipError) throw zipError;
+        return bytes;
+      }, setExportProgress);
       downloadBlob(
-        new Blob(parts, { type: 'application/zip' }),
-        'Princess-and-Chijioke-invitations.zip',
+        archive,
+        singleGroup
+          ? `Invitations-${folders.get(currentGroup)}.zip`
+          : 'Princess-and-Chijioke-invitations.zip',
       );
-      message(`${guests.length} invitations downloaded.`);
+      message(`${selection.length} invitations downloaded.`);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -400,7 +391,7 @@ export default function Studio({
               Choose CSV file
             </Button>
             <span className="fine-print">
-              Use first name, last name and phone number columns.
+              Use first name, last name, phone number and optional group columns.
               <br />
               Up to 1,000 guests per file
             </span>
@@ -474,6 +465,7 @@ export default function Studio({
                               </span>
                               <span>
                                 <strong>{guest.name}</strong>
+                                <small>Group: {guest.group || 'Ungrouped'}</small>
                                 {guest.mobile && <small>{guest.mobile}</small>}
                                 {guest.handle && <small>{guest.handle}</small>}
                               </span>
@@ -652,7 +644,7 @@ export default function Studio({
             <Button
               variant="outline"
               className="primary-action"
-              onClick={() => void exportAll()}
+              onClick={() => void exportGuests(guests, false)}
               disabled={
                 !guests.length ||
                 !origin ||
@@ -664,6 +656,19 @@ export default function Studio({
               {guests.length ? ` (${guests.length})` : ''}
             </Button>
           </div>
+          {guests.length > 0 && (
+            <div className="group-export-controls">
+              <label htmlFor="export-group">Download invitations for one group</label>
+              <div>
+                <select id="export-group" value={currentGroup} onChange={(event) => setExportGroup(event.target.value)}>
+                  {groups.map((group) => <option key={`group:${group}`} value={group}>{group || 'Ungrouped'} ({guests.filter((guest) => (guest.group || '') === group).length})</option>)}
+                </select>
+                <Button variant="outline" disabled={!origin || exportProgress !== null || Boolean(imageError)} onClick={() => void exportGuests(guests.filter((guest) => (guest.group || '') === currentGroup), true)}>
+                  <FileDown size={17} /> Download group
+                </Button>
+              </div>
+            </div>
+          )}
           {exportProgress !== null && (
             <output className="export-progress">
               <span>Preparing invitations… {exportProgress}%</span>
@@ -732,6 +737,7 @@ export default function Studio({
                   <TableRow>
                     <TableHead>Name</TableHead>
                     <TableHead>Phone number</TableHead>
+                    <TableHead>Group</TableHead>
                     <TableHead>Location</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -740,6 +746,7 @@ export default function Studio({
                     <TableRow key={i}>
                       <TableCell>{row.name}</TableCell>
                       <TableCell>{row.mobile || '—'}</TableCell>
+                      <TableCell>{row.group || 'Ungrouped'}</TableCell>
                       <TableCell>{row.location || '—'}</TableCell>
                     </TableRow>
                   ))}
@@ -752,6 +759,7 @@ export default function Studio({
               {error}
             </p>
           )}
+          <p className="import-hint">Groups are saved when guests are first imported. Re-importing an existing guest does not change their group. Remove pending guests from the CSV before importing.</p>
           {!owner && (
             <p className="import-hint">
               Your preview is ready. Sign in as the organizer, then select your

@@ -10,7 +10,7 @@ import {
 export async function listGuests(): Promise<Guest[]> {
   const result = await getDb()
     .prepare(
-      'SELECT token,name,handle,location,mobile,created_at,checked_in_at FROM guests ORDER BY created_at, id',
+      'SELECT token,name,handle,location,mobile,guest_group AS "group",created_at,checked_in_at FROM guests ORDER BY created_at, id',
     )
     .all<Guest>();
   return result.results;
@@ -27,7 +27,7 @@ export async function importGuests(rows: GuestInput[]) {
         .map((row) =>
           db
             .prepare(
-              'INSERT INTO guests (token,name,handle,location,mobile,dedupe_key,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(dedupe_key) DO NOTHING',
+              'INSERT INTO guests (token,name,handle,location,mobile,guest_group,dedupe_key,created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(dedupe_key) DO NOTHING',
             )
             .bind(
               crypto.randomUUID().replace(/-/g, ''),
@@ -35,6 +35,7 @@ export async function importGuests(rows: GuestInput[]) {
               row.handle,
               row.location,
               row.mobile,
+              row.group,
               canonicalGuest(row),
               now,
             ),
