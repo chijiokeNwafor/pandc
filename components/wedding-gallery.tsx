@@ -122,8 +122,7 @@ export default function WeddingGallery({ images }: { images: GalleryImage[] }) {
                   }
                   loading={position < 3 ? 'eager' : 'lazy'}
                 />
-                <span className="gallery-tile-caption" aria-hidden="true">
-                  <span>{image.title}</span>
+                <span className="gallery-tile-icon" aria-hidden="true">
                   <Maximize2 size={16} />
                 </span>
               </button>
@@ -238,8 +237,9 @@ export default function WeddingGallery({ images }: { images: GalleryImage[] }) {
                       <ArrowLeft size={20} />
                     </button>
                   )}
-                  <DialogPrimitive.Title className="gallery-viewer-caption">
-                    {shown.title}
+                  {/* Names the viewer for screen readers; not shown on screen. */}
+                  <DialogPrimitive.Title className="sr-only">
+                    {shown.alt}
                   </DialogPrimitive.Title>
                   {images.length > 1 && (
                     <button
