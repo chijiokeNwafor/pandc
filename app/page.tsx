@@ -44,9 +44,9 @@ export default function Home() {
             <span>LAGOS, NIGERIA</span>
           </div>
           <div className="hero-actions">
-            <a className="wedding-button" href="#the-day">
-              Explore the wedding day <span className="button-arrow" aria-hidden="true">↓</span>
-            </a>
+            <Link className="wedding-button" href="/venue">
+              Venue Information <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
             <a className="calendar-link" href="/wedding-ceremony.ics" download>
               Add ceremony to calendar
             </a>
@@ -124,6 +124,9 @@ export default function Home() {
             <p className="wedding-kicker">OUR STORY IN PICTURES</p>
             <h2 id="preview-heading">A glimpse of us.</h2>
             <p>A few moments we hold close, as we look forward to celebrating with you.</p>
+            <p className="wedding-hashtag">
+              Share your moments with <strong>#CJFoundHisPrincess</strong>
+            </p>
           </div>
           <Link href="/gallery">Explore the gallery <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>

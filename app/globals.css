@@ -2421,6 +2421,8 @@ h1 em {
 .home-gallery-heading h2 { margin: 10px 0; font: 38px/1.15 var(--font-serif); }
 .home-gallery-heading p:not(.wedding-kicker) { color: #526b5d; line-height: 1.7; }
 .home-gallery-heading a { display: inline-flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; }
+.home-gallery-heading .wedding-hashtag { margin-top: 10px; font-size: 14px; }
+.home-gallery-heading .wedding-hashtag strong { color: var(--brand); font-weight: 600; }
 .home-gallery-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .home-gallery-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (max-width: 700px) {
