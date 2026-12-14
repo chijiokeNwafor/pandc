@@ -45,7 +45,7 @@ export default function WeddingFrame({
           Princess <em>&</em> Chijioke
         </Link>
         <span>18 December 2026 · Lagos</span>
-        <p>With love, always.</p>
+        <p>With love, always. <span className="footer-hashtag">#CJFoundHisPrincess</span></p>
       </footer>
       <RevealOnScroll />
     </div>

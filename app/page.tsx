@@ -38,6 +38,7 @@ export default function Home() {
           <p className="hero-invite">
             Together with our families, we invite you to celebrate with us.
           </p>
+          <p className="hero-hashtag">#CJFoundHisPrincess</p>
           <div className="hero-date">
             <span>FRIDAY</span>
             <strong>18 December 2026</strong>
@@ -124,9 +125,6 @@ export default function Home() {
             <p className="wedding-kicker">OUR STORY IN PICTURES</p>
             <h2 id="preview-heading">A glimpse of us.</h2>
             <p>A few moments we hold close, as we look forward to celebrating with you.</p>
-            <p className="wedding-hashtag">
-              Share your moments with <strong>#CJFoundHisPrincess</strong>
-            </p>
           </div>
           <Link href="/gallery">Explore the gallery <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
